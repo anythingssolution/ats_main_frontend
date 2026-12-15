@@ -94,8 +94,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                     {
                       icon: Phone,
                       label: 'Phone',
-                      value: '+91 123 456 7890',
-                      href: 'tel:+911234567890',
+                      value: '+91 62618 70100',
+                      href: 'tel:+916261870100',
                     },
                     { icon: MapPin, label: 'Studio', value: 'India', href: null },
                   ].map((item) => {

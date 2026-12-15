@@ -55,6 +55,10 @@ export function ServicePage({ slug }: { slug: string }) {
             <a key={p.slug} href={'/work/' + p.slug} className="mt-5 block border-t border-white/20 pt-5 hover:text-brand">{p.title} · {p.subtitle} ↗</a>
           ))}
         </section>}
+        <nav className="flex flex-wrap gap-6 border-t border-white/20 pt-6" aria-label="Software options">
+          <a href="/products">Explore ready-to-use products ↗</a>
+          <a href="/products#custom">Custom development by industry ↗</a>
+        </nav>
         <nav aria-label="Related services" className="flex flex-wrap gap-5 py-8 text-sm text-brand">
           {Object.entries(services).filter(([key]) => key !== slug).map(([key, item]) =>
             <a key={key} href={'/' + key}>{item.name}</a>)}

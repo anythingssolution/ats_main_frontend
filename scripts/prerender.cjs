@@ -12,6 +12,10 @@ const { PROJECTS } = require('../src/data/projects.ts');
 const { services } = require('../src/data/services.ts');
 const { homeSeo } = require('../src/lib/seo.ts');
 
+const { CatalogPage, catalogSeo } = require('../src/components/CatalogPage.tsx');
+const { catalog } = require('../src/data/catalog.ts');
+const { catalogPaths, productPaths } = require('../src/data/catalogRoutes.ts');
+
 const template = readFileSync('dist/index.html', 'utf8');
 const urls = new Set();
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
@@ -55,6 +59,13 @@ function emit(seo, component, props = {}) {
       !html.includes('<h1') || !html.includes('property="og:url" content="' + seo.url + '"')) {
     throw Error('Invalid prerender for ' + seo.url);
   }
+  // The independent clinic product must never inherit client case study assets.
+  if (productPaths.some(slug => route === '/' + slug) || route === '/products') {
+    const product = catalog[route.slice(1)];
+    if (/trivedi|\/portfolio\/homeopathy-|\/work\/homeopathy-clinic/i.test(html + JSON.stringify(product))) {
+      throw Error('Client project content on product page ' + route);
+    }
+  }
   urls.add(seo.url);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
@@ -64,6 +75,7 @@ emit(homeSeo, HeroSection, { isLoading: true, onReplayLoader() {} });
 for (const slug of Object.keys(services)) emit(serviceSeo(slug), ServicePage, { slug });
 for (const project of PROJECTS) emit(projectSeo(project), ProjectDetailPage, { slug: project.slug });
 emit(privacySeo(), PrivacyPolicyPage);
+for (const slug of catalogPaths) emit(catalogSeo(slug), CatalogPage, { slug });
 
 const entries = Array.from(urls, url => '  <url><loc>' + escape(url) + '</loc></url>');
 const sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',

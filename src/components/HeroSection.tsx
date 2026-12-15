@@ -565,11 +565,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
             />
           </div>
 
-          {/* Right: Contact CTA — desktop only; hero uses bottom CTA on mobile */}
-          <div className="secondary-ui z-10 ml-auto hidden shrink-0 md:block">
+          {/* Products stays available on mobile alongside the existing hero contact action */}
+          <div className="secondary-ui z-10 ml-auto flex shrink-0 items-center gap-5">
+            <a href="/products" className={`font-mono-custom text-[11px] font-medium uppercase tracking-[0.16em] hover:underline ${navOnDark ? 'text-white' : 'text-black'}`}>Products</a>
             <button
               onClick={() => setContactOpen(true)}
-              className={`flex items-center gap-2 text-xs font-mono-custom uppercase font-bold tracking-widest px-5 py-2.5 rounded-full transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer ${
+              className={`hidden md:flex items-center gap-2 text-xs font-mono-custom uppercase font-bold tracking-widest px-5 py-2.5 rounded-full transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer ${
                 navOnDark
                   ? 'bg-white text-black hover:bg-neutral-200'
                   : 'bg-black text-white hover:bg-neutral-800 shadow-md'
@@ -986,6 +987,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
         </div>
 
         <div className="relative w-full px-4 py-10 md:px-6 md:py-14">
+          <nav aria-label="Products and custom development" className="mb-7 flex flex-wrap justify-center gap-x-6 gap-y-3 font-mono-custom text-xs uppercase tracking-widest text-white/75">
+            <a href="/products">Our products</a>
+            <a href="/clinic-management-software">Clinic software</a>
+            <a href="/krishi-udhar">Krishi Udhar</a>
+            <a href="/products#custom">Custom development</a>
+          </nav>
           <p className="site-footer-mark mx-auto w-full max-w-[100%] whitespace-nowrap text-center font-syne text-[clamp(1.25rem,7.1vw,8.6rem)] font-bold uppercase not-italic leading-none tracking-[-0.045em] text-white/90">
             Any Things Solution
           </p>

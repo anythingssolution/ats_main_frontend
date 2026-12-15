@@ -1,4 +1,4 @@
-const HOME_TITLE = 'Any Things Solution (ATS) | Software & Web Development in Raipur';
+const HOME_TITLE = 'Software & Website Development in Raipur | Any Things Solution';
 const HOME_DESCRIPTION =
   'Any Things Solution (ATS) builds custom software, websites and mobile apps in Raipur, Chhattisgarh. Explore our clinic, retail and cinema software projects.';
 const HOME_URL = 'https://anythingssolution.com/';

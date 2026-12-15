@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./catalog.css";
 
 @theme {
   --color-brand: #4eb1ba;
