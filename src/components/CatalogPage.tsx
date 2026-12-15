@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ArrowRight, ArrowLeft, Plus, Check, Maximize2, X } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, ArrowLeft, Plus, Maximize2, X } from 'lucide-react';
 import { catalog, clinicPlans, clinicSite, shopSite, type Detail } from '../data/catalog';
 import { customPaths, productPaths, type CatalogPath, type DetailPath } from '../data/catalogRoutes';
 import { applyPageSeo, type PageSeo } from '../lib/seo';
+
+import { CatalogExample, ProductFlow, symbols } from './CatalogExamples';
 
 const origin = 'https://anythingssolution.com';
 const phone = '916261870100';
@@ -45,6 +47,9 @@ export function catalogSeo(slug: CatalogPath): PageSeo {
 }
 
 const samples: Record<string, [string, string, string, string]> = {
+  shopBill: ['आज का बिल', '4 बोरी × ₹800', 'आज मिले · −₹1,000', 'बाकी ₹2,200'],
+  shopDue: ['रमेश का खाता', 'पुराना बाकी · ₹3,000', 'नया उधार · +₹2,200', 'कुल बाकी ₹5,200'],
+  shopStart: ['पहली खरीद', 'डीलर से मिलीं · 10 बोरी', 'बिक्री · −4 बोरी', 'स्टॉक · 6 बोरी'],
   receipt: ['Delivery received', 'Opening stock · 0 bags', 'Received · +40 bags', '40 bags'],
   movement: ['Stock movement', 'Sold · −12 bags', 'Sent back · −3 bags', '25 bags'],
   reorder: ['Reorder check', 'Minimum · 30 bags', 'Available · 25 bags', '5 bags short'],
@@ -58,7 +63,7 @@ function Visual({ step, eager = false }: { step: Detail['steps'][number]; eager?
   if (src.startsWith('/')) return <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />;
   const [title, a, b, amount] = samples[src];
   return <div className="cat-slip">
-    <small>Illustration · Sample figures</small><h3>{title}</h3>
+    <small>{src.startsWith('shop') ? 'उदाहरण · कृषि उधार' : 'Illustration · Sample figures'}</small><h3>{title}</h3>
     <p>{a}</p><p>{b}</p><strong>{amount}</strong>
   </div>;
 }
@@ -69,32 +74,30 @@ function Directory() {
       <small>Custom development / ATS</small>
       <h2>Built for your business.</h2>
       <p>Have a different process? Explore a custom build and request a quotation.</p>
-      <div className="cat-list">{customPaths.map((key, i) =>
-        <a key={key} href={'/' + key}><small>{pad(i + 1)}</small>{catalog[key].name}<ArrowUpRight /></a>
-      )}</div>
+      <div className="cat-list">{customPaths.map(key => {
+        const Icon = symbols[key];
+        return <a key={key} href={'/' + key}><Icon aria-hidden />{catalog[key].name}<ArrowUpRight /></a>;
+      })}</div>
     </div>
   </section>;
 }
 
 function Products() {
   return <>
-    <div className="cat-wrap cat-section">
-      <small>Any Things Solution / Our products</small>
-      <h1>Ready to use<span>.</span></h1>
-      <p>Choose your workspace. See a sample or get started with your own account.</p>
+    <div className="cat-wrap cat-section cat-directory">
+      <small>Any Things Solution / Ready to use</small>
+      <h1>Our products<span>.</span></h1>
       <div className="cat-products">
-        {productPaths.map((key, i) => {
+        {productPaths.map(key => {
           const page = catalog[key];
           return <article key={key} data-theme={page.theme}>
-            <a href={'/' + key} className="cat-stage" aria-label={'Explore ' + page.name}>
-              <div className="cat-frame"><Visual step={page.steps[0]} eager /></div>
-            </a>
-            <small>{pad(i + 1)} / {page.audience}</small>
-            <h2>{page.name}</h2>
-            <p lang={key === shop ? 'hi' : 'en'}>{key === clinic ? 'From the first token to the final receipt. Plans from ₹1,000 a month.' : 'बिल बनाएं, उधारी देखें और माल का हिसाब रखें। अभी बीटा मुफ्त है।'}</p>
+            <small>{page.audience}</small>
+            <h2><a href={'/' + key}>{page.name}</a></h2>
+            <strong>{key === clinic ? 'From ₹' + clinicPlans[0].price.toLocaleString('en-IN') + ' / month' : 'मुफ्त बीटा · Free during beta'}</strong>
+            <ProductFlow slug={key} />
             <div className="cat-actions">
-              <a className="cat-btn" href={'/' + key}>Explore product <ArrowRight /></a>
-              <a href={key === clinic ? clinicSite + '/demo' : shopSite + '/?demo=1#app'}>{key === clinic ? 'Request demo' : 'Try sample shop'} ↗</a>
+              <a className="cat-btn" href={'/' + key}>{key === clinic ? 'Explore clinic' : 'Krishi Udhar देखें'} <ArrowRight /></a>
+              <a href={key === clinic ? clinicSite + '/demo' : shopSite + '/?demo=1#app'}>{key === clinic ? 'Request demo' : 'नमूना दुकान'} ↗</a>
             </div>
           </article>;
         })}
@@ -107,33 +110,11 @@ function Products() {
 function Showcase({ page, hindi }: { page: Detail; hindi: boolean }) {
   const [index, setIndex] = useState(0);
   const [enhanced, setEnhanced] = useState(false);
-  const steps = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const start = useRef<[number, number] | null>(null);
   const current = page.steps[index];
   const move = (direction: number) => setIndex(n => (n + direction + page.steps.length) % page.steps.length);
-  useEffect(() => {
-    setEnhanced(true);
-    if (!('IntersectionObserver' in window)) return;
-    const items = Array.from(steps.current!.children);
-    // Use a narrow band around the viewport centre, including on short screens.
-    let observer: IntersectionObserver | undefined;
-    function observeSteps() {
-      observer?.disconnect();
-      if (!window.matchMedia('(min-width: 900px)').matches) return;
-      const inset = Math.round(window.innerHeight * 0.46);
-      observer = new IntersectionObserver(entries => {
-        for (const entry of entries) if (entry.isIntersecting) setIndex(items.indexOf(entry.target));
-      }, { rootMargin: '-' + inset + 'px 0px' });
-      items.forEach(item => observer!.observe(item));
-    }
-    observeSteps();
-    window.addEventListener('resize', observeSteps);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener('resize', observeSteps);
-    };
-  }, []);
+  useEffect(() => setEnhanced(true), []);
   return <section id="tour" className="cat-wrap cat-section">
     <small>{page.brief ? 'Development scope' : 'Product tour'}</small>
     <h2>{hindi ? 'दुकान का एक दिन' : page.brief ? 'What we can build.' : 'A day at the clinic.'}</h2>
@@ -148,12 +129,12 @@ function Showcase({ page, hindi }: { page: Detail; hindi: boolean }) {
           start.current = null;
           if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) move(dx < 0 ? 1 : -1);
         }}>
-          <div className="cat-frame" key={index}><Visual step={current} eager /></div>
+          <div className="cat-frame"><Visual step={current} eager /></div>
           {current[2].startsWith('/') && <button className="cat-zoom" aria-label="Enlarge screenshot" onClick={() => dialog.current?.showModal()}><Maximize2 /></button>}
         </div>
         <div className="cat-controls">
           <button aria-label="Previous step" onClick={() => move(-1)}><ArrowLeft /></button>
-          <small aria-live="polite">{pad(index + 1)} / {pad(page.steps.length)} · {current[0]}</small>
+          <small aria-live="polite">{pad(index + 1)} / {pad(page.steps.length)}<span className="sr-only"> {current[0]}</span></small>
           <button aria-label="Next step" onClick={() => move(1)}><ArrowRight /></button>
         </div>
         <dialog ref={dialog} aria-label={current[3]} onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
@@ -161,7 +142,7 @@ function Showcase({ page, hindi }: { page: Detail; hindi: boolean }) {
           {current[2].startsWith('/') && <img src={current[2]} alt={current[3]} loading="lazy" />}
         </dialog>
       </div>
-      <div className="cat-steps" ref={steps} data-enhanced={enhanced}>
+      <div className="cat-steps" data-enhanced={enhanced}>
         {page.steps.map(([name, copy], i) => <article key={name} data-active={index === i}>
           <button onClick={() => setIndex(i)} aria-pressed={index === i}><small>{pad(i + 1)}</small>{name}</button>
           <p>{copy}</p>
@@ -171,27 +152,6 @@ function Showcase({ page, hindi }: { page: Detail; hindi: boolean }) {
     <div className="cat-features">{page.features.map(([key, text]) =>
       <details key={key}><summary>{key}<Plus /></summary><p>{text}</p></details>)}</div>
   </section>;
-}
-
-function BillExample() {
-  const [paid, setPaid] = useState(1000);
-  const rupees = (n: number) => '₹' + n.toLocaleString('en-IN');
-  return <section className="cat-dark"><div className="cat-wrap cat-section cat-split">
-    <div>
-      <small>Krishi Udhar / उदाहरण</small>
-      <h2>रमेश ने कितने दिए?</h2>
-      <p>पुराना बाकी ₹3,000 है। आज का बिल ₹3,200 का है। नीचे रकम बदलकर देखें।</p>
-    </div>
-    <div className="cat-calculator">
-      <label htmlFor="received">आज मिले <strong>{rupees(paid)}</strong></label>
-      <input id="received" type="range" min="0" max="3200" step="100" value={paid}
-        aria-valuetext={rupees(paid)} onChange={e => setPaid(Number(e.target.value))} />
-      <output htmlFor="received">
-        <span>इस बिल पर बाकी <strong>{rupees(3200 - paid)}</strong></span>
-        <span>खाते का कुल बाकी <strong>{rupees(6200 - paid)}</strong></span>
-      </output>
-    </div>
-  </div></section>;
 }
 
 function Pricing({ isShop }: { isShop: boolean }) {
@@ -206,7 +166,7 @@ function Pricing({ isShop }: { isShop: boolean }) {
       <h2>Choose a clinic plan.</h2>
       <div className="cat-plans">{clinicPlans.map(plan => <article key={plan.id}>
         <h3>{plan.name}</h3><strong>₹{plan.price.toLocaleString('en-IN')}</strong> / month
-        <p>{plan.detail}</p><a className="cat-btn" href={clinicSite + '/clinic-signup?plan=' + plan.id + '&cycle=MONTHLY'}>Start with {plan.name} <ArrowUpRight /></a>
+        <ul>{plan.features.map(item => <li key={item}>{item}</li>)}</ul><a className="cat-btn" href={clinicSite + '/clinic-signup?plan=' + plan.id + '&cycle=MONTHLY'}>Start {plan.name} <ArrowUpRight /></a>
       </article>)}</div>
       <a href={clinicSite + '/pricing'}>Compare all plan details ↗</a>
     </>}
@@ -219,11 +179,12 @@ function DetailPage({ slug }: { slug: DetailPath }) {
   const custom = !!page.brief;
   const request = custom ? 'a quotation for ' + page.name : 'a demo of ' + page.name;
   const message = 'Hello ATS, I would like ' + request + '.';
-  const example = page.steps[0];
+
   return <>
     <header className="cat-wrap cat-hero">
       <div>
         <small>{custom ? 'Custom development' : 'ATS product'} / {page.audience}</small>
+        {!custom && <a className="cat-cost" href="#pricing">{hindi ? 'मुफ्त बीटा · कीमत देखें' : 'From ₹' + clinicPlans[0].price.toLocaleString('en-IN') + '/month · Compare plans'} ↓</a>}
         <h1>{page.name}<span>.</span></h1>
         <p lang={hindi ? 'hi' : 'en'}>{page.summary}</p>
         <div className="cat-actions">
@@ -233,21 +194,15 @@ function DetailPage({ slug }: { slug: DetailPath }) {
           <a href={custom ? '#tour' : hindi ? shopSite + '/?demo=1#app' : clinicSite + '/demo'}>
             {custom ? 'Explore the scope ↓' : hindi ? 'नमूना दुकान देखें ↗' : 'Request demo ↗'}
           </a>
-          {!custom && <a href="#pricing">{hindi ? 'कीमत' : 'Pricing'} ↓</a>}
         </div>
       </div>
-      <div className="cat-stage">
-        {slug === clinic ? <img className="cat-art" src="/products/clinic-signup-hero.png" alt="Clinic workspace illustration with a stethoscope" /> :
-          <div className="cat-frame"><Visual step={example} eager /></div>}
-        <small className="cat-caption"><Check /> {custom ? example[2].startsWith('/') ? page.project?.[1] : 'Example calculation' : hindi ? 'हिन्दी · मुफ्त बीटा' : 'Basic & Pro'}</small>
-      </div>
+      <CatalogExample slug={slug} />
     </header>
     <div lang={hindi ? 'hi' : 'en'}>
       <section className="cat-dark"><div className="cat-wrap cat-split cat-section">
         <h2>{page.question}</h2><p>{page.story}</p>
       </div></section>
       <Showcase page={page} hindi={hindi} />
-      {hindi && <BillExample />}
       {!custom && <Pricing isShop={hindi} />}
       <section className="cat-wrap cat-section cat-split">
         <h2>{hindi ? 'अक्सर पूछे गए सवाल' : 'Questions, answered.'}</h2>

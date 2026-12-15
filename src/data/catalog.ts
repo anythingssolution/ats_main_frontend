@@ -3,8 +3,8 @@ import type { DetailPath } from './catalogRoutes';
 export const clinicSite = 'https://saas-clinic.anythingssolution.com';
 export const shopSite = 'https://krishiudhar.com';
 export const clinicPlans = [
-  { id: 'basic', name: 'Basic', price: 1000, detail: 'For one branch and up to two staff. Schedule visits, run the queue, write prescriptions and issue bills.' },
-  { id: 'pro', name: 'Pro', price: 8000, detail: 'Adds the dispensing desk, advanced clinic reports and WhatsApp notifications for a busier practice.' },
+  { id: 'basic', name: 'Basic', price: 1000, features: ['1 branch · Up to 2 staff', 'Appointments and OPD queue', 'Prescriptions and billing'] },
+  { id: 'pro', name: 'Pro', price: 8000, features: ['Everything in Basic', 'Dispensing desk', 'Advanced reports and WhatsApp notifications'] },
 ];
 type Step = [heading: string, copy: string, photo: string, alt: string];
 type Pair = [string, string];
@@ -15,7 +15,6 @@ export type Detail = {
   brief?: string;
 };
 const portfolio = (file: string) => '/portfolio/' + file + '.png';
-const shop = (n: number) => portfolio('kisankhata-0' + n);
 const hall = (file: string) => portfolio('mathur-' + file);
 const client = (file: string) => portfolio('homeopathy-' + file);
 
@@ -49,11 +48,11 @@ export const catalog: Record<DetailPath, Detail> = {
     summary: 'खाद, बीज और कृषि दवा की दुकान का बिल, स्टॉक और उधारी एक जगह संभालें। हिन्दी में नमूना दुकान देखें या अपनी दुकान जोड़ें।',
     audience: 'Agriculture billing software', theme: 'farm',
     question: 'आज का बाकी और कुल उधारी कितनी है?',
-    story: 'रमेश का पुराना बाकी ₹3,000 था। आज उन्होंने ₹3,200 का सामान लिया और ₹1,000 दिए। नए बिल पर ₹2,200 बाकी हैं। पुराने उधार के साथ खाते का कुल बाकी ₹5,200 है।',
+    story: 'आज के बिल में से मिली रकम घटाएं। जो बचा, उसे पुराने बाकी में जोड़ें। पूरा नया बिल चुका देने पर भी पुराना उधार अलग से दिखेगा।',
     steps: [
-      ['बिल बनाइए', 'ग्राहक चुनें, सामान की मात्रा और मिला पैसा भरें। बिल प्रिंट करें या WhatsApp पर साझा करें।', shop(1), 'Krishi Udhar for fertiliser and seed shops'],
-      ['वसूली देखिए', 'पुरानी कॉपी का बाकी एक बार जोड़ें। फिर हर बिल, जमा राशि और वापसी उसी ग्राहक के खाते में देखें।', shop(2), 'Krishi Udhar sample customer balances and collections'],
-      ['दुकान का हिसाब शुरू करें', 'पहले नमूना दुकान में अभ्यास करें। फिर अपनी दुकान में ग्राहक, डीलर से खरीदा माल और पहला बिल जोड़ें।', shop(3), 'Steps for setting up a shop in Krishi Udhar'],
+      ['बिल बनाइए', 'ग्राहक चुनें, सामान की मात्रा और मिला पैसा भरें। बिल प्रिंट करें या WhatsApp पर साझा करें।', 'shopBill', 'Krishi Udhar for fertiliser and seed shops'],
+      ['वसूली देखिए', 'पुरानी कॉपी का बाकी एक बार जोड़ें। फिर हर बिल, जमा राशि और वापसी उसी ग्राहक के खाते में देखें।', 'shopDue', 'Krishi Udhar sample customer balances and collections'],
+      ['दुकान का हिसाब शुरू करें', 'पहले नमूना दुकान में अभ्यास करें। फिर अपनी दुकान में ग्राहक, डीलर से खरीदा माल और पहला बिल जोड़ें।', 'shopStart', 'Steps for setting up a shop in Krishi Udhar'],
     ],
     features: [
       ['स्टॉक और खरीद', 'डीलर से खरीदा माल जोड़ें। बोरी, पैकेट या बोतल की मात्रा, बैच और एक्सपायरी देखें।'],
