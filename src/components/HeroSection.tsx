@@ -823,7 +823,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
 
             <div className="flex flex-col justify-end lg:col-span-4 lg:pb-2">
               <p className="max-w-[34rem] text-[15px] leading-relaxed text-[#111111]/60 lg:ml-auto lg:text-right">
-                Any Things Solution (ATS) is a software company in Raipur, Chhattisgarh. We build websites, mobile apps and custom software for businesses, from clinic booking systems to billing tools for local shops.
+                Any Things Solution is a tech agency. Bring the problem — a product, a platform, an app, a system — and we solve it with technology, so startups and enterprises can grow instead of stitching vendors together.
               </p>
               <p className="mt-5 max-w-[34rem] text-[15px] leading-relaxed text-[#111111]/60 lg:ml-auto lg:text-right">
                 Designers, developers, and strategists in one room. One shift at a time.
