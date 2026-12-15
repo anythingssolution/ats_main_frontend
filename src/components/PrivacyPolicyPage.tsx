@@ -37,6 +37,29 @@ const SECTIONS = [
   { id: 'contact-us', label: '7. Contact Us' },
 ];
 
+export function privacySeo() {
+  return {
+    title: 'Privacy Policy | Any Things Solution (ATS)',
+    description:
+      'This Privacy Policy describes Any Things Solution policies and procedures on the collection, use and disclosure of your information when you use our service.',
+    url: 'https://anythingssolution.com/privacy-policy',
+    keywords: 'privacy policy, Any Things Solution, data protection, cookies policy, GDPR, terms, ATS privacy',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Privacy Policy | Any Things Solution',
+      url: 'https://anythingssolution.com/privacy-policy',
+      description:
+        'Privacy Policy of Any Things Solution detailing how personal data is collected, used, and protected.',
+      publisher: {
+        '@type': 'Organization',
+        name: 'Any Things Solution',
+        url: 'https://anythingssolution.com/',
+      },
+    },
+  };
+}
+
 export const PrivacyPolicyPage: React.FC = () => {
   const [contactOpen, setContactOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('interpretation-and-definitions');
@@ -44,26 +67,7 @@ export const PrivacyPolicyPage: React.FC = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
 
-    applyPageSeo({
-      title: 'Privacy Policy | Any Things Solution (ATS)',
-      description:
-        'This Privacy Policy describes Any Things Solution policies and procedures on the collection, use and disclosure of your information when you use our service.',
-      url: 'https://anythingssolution.com/privacy-policy',
-      keywords: 'privacy policy, Any Things Solution, data protection, cookies policy, GDPR, terms, ATS privacy',
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        name: 'Privacy Policy | Any Things Solution',
-        url: 'https://anythingssolution.com/privacy-policy',
-        description:
-          'Privacy Policy of Any Things Solution detailing how personal data is collected, used, and protected.',
-        publisher: {
-          '@type': 'Organization',
-          name: 'Any Things Solution',
-          url: 'https://anythingssolution.com/',
-        },
-      },
-    });
+    applyPageSeo(privacySeo());
 
     return () => {
       restoreHomeSeo();

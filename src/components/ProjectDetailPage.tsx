@@ -75,6 +75,19 @@ function projectJsonLd(project: Project, pageUrl: string) {
   };
 }
 
+export function projectSeo(project: Project) {
+  const pageUrl = `https://anythingssolution.com/work/${project.slug}`;
+  return {
+    title: project.seoTitle ?? `${project.title} | Anythingssolution (ATS)`,
+    description: project.seoDescription ?? project.summary,
+    url: pageUrl,
+    image: `https://anythingssolution.com${project.images[0]}`,
+    imageAlt: project.imageAlts?.[0],
+    keywords: project.seoKeywords,
+    jsonLd: projectJsonLd(project, pageUrl),
+  };
+}
+
 export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) => {
   const canonicalSlug = resolveProjectSlug(slug);
   const project = getProject(slug);
@@ -92,16 +105,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
 
   useEffect(() => {
     if (!project) return;
-    const pageUrl = `https://anythingssolution.com/work/${project.slug}`;
-    applyPageSeo({
-      title: project.seoTitle ?? `${project.title} | Anythingssolution (ATS)`,
-      description: project.seoDescription ?? project.summary,
-      url: pageUrl,
-      image: `https://anythingssolution.com${project.images[0]}`,
-      imageAlt: project.imageAlts?.[0],
-      keywords: project.seoKeywords,
-      jsonLd: projectJsonLd(project, pageUrl),
-    });
+    applyPageSeo(projectSeo(project));
     return () => restoreHomeSeo();
   }, [project]);
 
@@ -322,6 +326,8 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
           {project.images.slice(1).map((src, index) => (
             <div key={src} className="overflow-hidden border border-white/10">
               <img
+                loading="lazy"
+                decoding="async"
                 src={src}
                 alt={project.imageAlts?.[index + 1] ?? `${project.title} screen ${index + 2}`}
                 className="h-auto w-full object-cover"

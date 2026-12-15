@@ -704,36 +704,42 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                 title: 'Software & Digital Products',
                 desc: 'Custom software and digital products built to solve the business problem — not to add another tool to the stack.',
                 tag: 'PRODUCT',
+                slug: 'software-development-raipur',
               },
               {
                 icon: Smartphone,
                 title: 'Mobile App Development',
                 desc: 'Native and cross-platform iOS & Android product apps with sharp UI, smooth motion, and room to scale.',
                 tag: 'MOBILE',
+                slug: 'app-development-raipur',
               },
               {
                 icon: Bot,
                 title: 'AI Solutions',
                 desc: 'AI systems, automation, and creatives that shift work from people to software — directed by humans.',
                 tag: 'AI POWERED',
+                slug: 'business-automation',
               },
               {
                 icon: BarChart3,
                 title: 'Web Design & Development',
                 desc: 'Modern sites and web apps from landing pages to full-stack products that load fast and convert.',
                 tag: 'WEB',
+                slug: 'website-development-raipur',
               },
               {
                 icon: Palette,
                 title: 'Branding & UI/UX',
                 desc: 'Identity systems and product UX so the technology feels inevitable to use.',
                 tag: 'DESIGN',
+                slug: 'ui-ux-design',
               },
               {
                 icon: Presentation,
                 title: 'Growth Systems',
                 desc: 'SEO, analytics, and campaigns run on the same tech that built the product — so growth is a system, not a vendor.',
                 tag: 'GROWTH',
+                slug: 'seo-raipur',
               },
             ].map((service, i) => {
               const Icon = service.icon;
@@ -759,7 +765,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                     {service.desc}
                   </p>
                   <div className="mt-8 flex items-center gap-2 font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/40 transition-colors group-hover:text-white">
-                    <span>Learn more</span>
+                    <a href={`/${service.slug}`} aria-label={`Learn more about ${service.title}`} className="after:absolute after:inset-0">Learn more</a>
                     <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                   </div>
                 </article>
@@ -990,13 +996,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
             © 2026 Any Things Solution / All rights reserved
           </p>
           <div className="flex flex-nowrap items-center gap-4 font-mono-custom text-[10px] uppercase tracking-[0.22em] text-white/40 md:text-center">
-            <button
-              type="button"
-              onClick={() => navigate('/privacy-policy')}
+            <a
+              href="/privacy-policy"
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                navigate('/privacy-policy');
+              }}
               className="transition-colors hover:text-white cursor-pointer"
             >
               Privacy policy
-            </button>
+            </a>
             <span className="underline decoration-white/30 underline-offset-4">Terms of use</span>
           </div>
           <div className="flex items-center gap-5">

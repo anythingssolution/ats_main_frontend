@@ -312,18 +312,23 @@ export const CaseStudiesSection: React.FC = () => {
 
         <div className="space-y-20 md:space-y-28">
           {CASES.map((item, i) => (
-            <article
+            <a
+              href={item.href}
               key={item.title}
               className={`grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14 ${
                 item.href ? 'cursor-pointer' : ''
               }`}
-              onClick={() => {
-                if (item.href) navigate(item.href);
+              onClick={(event) => {
+                if (!item.href || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                navigate(item.href);
               }}
             >
               <div className={`overflow-hidden lg:col-span-7 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
                 <div data-case-media className="origin-center will-change-transform">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={item.image}
                     alt={
                       item.title === 'Krishi Udhar'
@@ -366,7 +371,7 @@ export const CaseStudiesSection: React.FC = () => {
                   <ArrowUpRight className="h-3 w-3" />
                 </p>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </div>

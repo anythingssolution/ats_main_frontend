@@ -1,6 +1,6 @@
-const HOME_TITLE = 'ATS Tech Agency | Digital Products to Grow & Shift Your Business';
+const HOME_TITLE = 'Software & Website Development in Raipur | Any Things Solution';
 const HOME_DESCRIPTION =
-  'ATS is a tech agency that solves business problems with technology. We build digital products, software, and apps that help companies grow and shift.';
+  'Any Things Solution (ATS) builds custom software, websites and mobile apps in Raipur, Chhattisgarh. Explore our clinic, retail and cinema software projects.';
 const HOME_URL = 'https://anythingssolution.com/';
 const HOME_IMAGE = 'https://anythingssolution.com/og-image.png';
 const JSON_LD_ID = 'ats-page-jsonld';
@@ -59,7 +59,9 @@ export function applyPageSeo(seo: PageSeo) {
   setTag('property', 'og:description', seo.description);
   setTag('property', 'og:url', seo.url);
   setTag('property', 'og:image', seo.image ?? HOME_IMAGE);
-  if (seo.imageAlt) setTag('property', 'og:image:alt', seo.imageAlt);
+  const alt = seo.imageAlt ?? homeSeo.imageAlt;
+  setTag('property', 'og:image:alt', alt);
+  setTag('name', 'twitter:image:alt', alt);
 
   setTag('name', 'twitter:title', seo.title);
   setTag('name', 'twitter:description', seo.description);
@@ -68,13 +70,14 @@ export function applyPageSeo(seo: PageSeo) {
   setJsonLd(seo.jsonLd ?? null);
 }
 
+export const homeSeo = {
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  url: HOME_URL,
+  image: HOME_IMAGE,
+  imageAlt: 'ATS — Any Things Solution, tech agency',
+};
+
 export function restoreHomeSeo() {
-  applyPageSeo({
-    title: HOME_TITLE,
-    description: HOME_DESCRIPTION,
-    url: HOME_URL,
-    image: HOME_IMAGE,
-    imageAlt: 'ATS — Any Things Solution, tech agency',
-  });
-  setJsonLd(null);
+  applyPageSeo(homeSeo);
 }

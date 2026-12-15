@@ -26,6 +26,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
     };
   }, [isOpen, onClose]);
 
+  if (typeof document === 'undefined') return null;
+
   return createPortal(
     <AnimatePresence>
       {isOpen && (

@@ -1,4 +1,12 @@
 {
+  "buildCommand": "npm run build",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/tools/qr", "destination": "/" },
+    { "source": "/privacy", "destination": "/privacy-policy" },
+    { "source": "/work/:alias(homeopathy|drtrivedi|drtrivedi-homeopathy)", "destination": "/work/homeopathy-clinic" },
+    { "source": "/work/:alias(mathur|cineplex)", "destination": "/work/mathur-cineplex" }
+  ],
   "redirects": [
     {
       "source": "/qr",

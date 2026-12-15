@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { findService } from './data/services';
+import { ServicePage } from './components/ServicePage';
 import { Preloader } from './components/Preloader';
 import { HeroSection } from './components/HeroSection';
 import { ProjectDetailPage } from './components/ProjectDetailPage';
@@ -25,6 +27,9 @@ export default function App() {
       window.location.replace('/');
     }
   }, [path]);
+
+  const slug = path.slice(1);
+  if (findService(slug)) return <ServicePage slug={slug} />;
 
   if (path === '/qr') {
     return (
