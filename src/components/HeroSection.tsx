@@ -379,6 +379,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
             },
             0.12
           )
+          .to([header, lettersWrapper], { '--hero-wash': 0, ease: 'none' }, 0)
           .to(
             header,
             {
@@ -507,12 +508,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
       {/* FIXED HEADER — always transparent, colors follow section */}
       <header
         ref={headerRef}
-        className="fixed top-0 left-0 right-0 z-50 px-5 py-3 md:px-10 md:py-3.5 max-md:pt-6"
+        data-tone={navOnDark ? 'dark' : 'light'}
+        className="hero-nav fixed top-0 left-0 right-0 z-50 px-5 py-3 md:px-10 md:py-3.5 max-md:pt-6"
         style={{ backgroundColor: 'transparent', borderBottom: 'none', backdropFilter: 'none' }}
       >
         <div className="relative z-10 flex items-center justify-between gap-4">
           {/* Left: Logo + nav links */}
-          <div className="secondary-ui z-10 flex min-w-0 items-center gap-4 lg:gap-7">
+          <div className="secondary-ui z-10 flex min-w-0 items-center gap-4 xl:gap-7">
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -525,7 +527,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                 className="h-9 w-auto md:h-11"
               />
             </button>
-            <nav className="hidden min-w-0 items-center gap-4 lg:flex lg:gap-5 xl:gap-7">
+            <nav className="hidden min-w-0 items-center gap-2.5 lg:flex xl:gap-5 min-[1440px]:gap-7">
               {[
                 { label: 'Services', id: 'services' },
                 { label: 'Work', id: 'method' },
@@ -537,7 +539,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                 <button
                   key={item.label}
                   onClick={() => scrollToSection(item.id)}
-                  className={`shrink-0 font-mono-custom text-[11px] uppercase tracking-[0.16em] font-medium transition-colors duration-300 cursor-pointer xl:text-xs xl:tracking-[0.2em] ${
+                  className={`shrink-0 font-mono-custom text-[11px] uppercase tracking-[0.07em] font-medium transition-colors duration-300 cursor-pointer xl:tracking-[0.16em] min-[1440px]:text-xs min-[1440px]:tracking-[0.2em] ${
                     navOnDark
                       ? 'text-white/70 hover:text-white'
                       : 'text-neutral-600 hover:text-black'
@@ -589,7 +591,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
       <div
         ref={lettersWrapperRef}
         className={`fixed inset-0 z-[60] flex items-center justify-center pointer-events-none will-change-transform transition-colors duration-300 ${
-          navOnDark ? 'text-white' : 'text-black'
+          navOnDark ? 'text-white' : 'text-black hero-halo'
         }`}
       >
         <div className="flex w-full items-baseline justify-between gap-[2.5vw] px-4 sm:px-6 md:px-10">
@@ -641,7 +643,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
         />
 
         {/* Attract copy — H1 stays out of the fade layer so crawlers always see it */}
-        <h1 className="pointer-events-none absolute left-0 right-0 top-24 z-[65] mx-auto max-w-[820px] px-6 text-center font-syne text-lg font-medium leading-[1.25] text-neutral-900 sm:text-xl md:top-28 md:px-12 md:text-2xl">
+        <h1 className="hero-halo pointer-events-none absolute left-0 right-0 top-24 z-[65] mx-auto max-w-[820px] px-6 text-center font-syne text-lg font-medium leading-[1.25] text-neutral-900 sm:text-xl md:top-28 md:px-12 md:text-2xl">
           Any Things Solution — a tech agency that solves business problems with technology
         </h1>
         <div className="hero-secondary-ui absolute inset-0 z-[65] pointer-events-none">

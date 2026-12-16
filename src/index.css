@@ -116,3 +116,39 @@
   transform: perspective(1200px) rotateX(8deg);
   transform-origin: center center;
 }
+
+/* The scroll timeline fades the halo and header wash together. */
+.hero-nav,
+.hero-halo {
+  --hero-wash: 1;
+  --hero-glow: rgb(255 255 255 / var(--hero-wash));
+}
+
+/* Lighten passing images around each glyph without blurring the type. */
+.hero-halo,
+.hero-nav[data-tone="light"] :is(nav button, .header-center-text, a[href="/products"]) {
+  text-shadow: 0 0 2px var(--hero-glow), 0 0 4px var(--hero-glow), 0 0 6px var(--hero-glow);
+}
+
+.hero-halo .hero-letter {
+  text-shadow: 0 0 2px var(--hero-glow), 0 0 6px var(--hero-glow), 0 0 8px var(--hero-glow);
+}
+
+.hero-nav[data-tone="light"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -24px;
+  pointer-events: none;
+  opacity: var(--hero-wash);
+  background: linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / 80%) 58%, transparent);
+}
+
+/* Soften busy details even between words when several cards overlap. */
+h1.hero-halo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -18px 0;
+  background: linear-gradient(transparent, rgb(255 255 255 / 66%) 22% 78%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 7% 93%, transparent);
+}
