@@ -1,3 +1,4 @@
+import { topicFor } from '../resources/topics';
 import React, { useEffect } from 'react';
 import { services, findService } from '../data/services';
 import { PROJECTS } from '../data/projects';
@@ -56,6 +57,8 @@ export function ServicePage({ slug }: { slug: string }) {
           ))}
         </section>}
         <nav className="flex flex-wrap gap-6 border-t border-white/20 pt-6" aria-label="Software options">
+          <a href={'/guides#' + topicFor(slug)}>Related guides ↗</a>
+          <a href="/tools">Free tools ↗</a>
           <a href="/products">Explore ready-to-use products ↗</a>
           <a href="/products#custom">Custom development by industry ↗</a>
         </nav>

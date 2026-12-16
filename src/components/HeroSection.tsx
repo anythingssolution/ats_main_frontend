@@ -989,6 +989,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
         <div className="relative w-full px-4 py-10 md:px-6 md:py-14">
           <nav aria-label="Products and custom development" className="mb-7 flex flex-wrap justify-center gap-x-6 gap-y-3 font-mono-custom text-xs uppercase tracking-widest text-white/75">
             <a href="/products">Our products</a>
+            <a href="/guides">Guides</a>
+            <a href="/tools">Free tools</a>
             <a href="/clinic-management-software">Clinic software</a>
             <a href="/krishi-udhar">Krishi Udhar</a>
             <a href="/products#custom">Custom development</a>

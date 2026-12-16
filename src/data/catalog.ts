@@ -21,12 +21,12 @@ const client = (file: string) => portfolio('homeopathy-' + file);
 export const catalog: Record<DetailPath, Detail> = {
   'clinic-management-software': {
     name: 'Clinic management software', title: 'Clinic Management Software for OPD & Appointments',
-    summary: 'Book appointments, call the next token, write a prescription and collect fees in one clinic workspace. Compare Basic and Pro or request a demo.',
+    summary: 'Book a visit, review the fee at reception and check in the patient for consultation. Compare Basic and Pro or request a demo.',
     audience: 'Doctors & reception teams', theme: 'clinic',
     question: 'Who is waiting, and what happened last time?',
     story: 'A returning patient arrives between two scheduled visits. Reception can check the queue while the doctor opens the visit history. Each team member works from the same appointment.',
     steps: [
-      ['Run the OPD queue', 'Book by date and slot, check in arrivals and call the next token. Reception can see who is waiting while the doctor finishes a visit.', '/products/doctor-queue.jpg', 'Clinic demo showing the doctor’s queue and appointment tokens'],
+      ['Run the OPD queue', 'Choose a branch, visit type and session. Reception reviews the fee and approves the booking. Check in on arrival so the doctor can see who is waiting.', '/products/doctor-queue.jpg', 'Clinic demo showing the doctor’s queue and appointment tokens'],
       ['Open the consultation', 'Review the selected patient’s details, capture the complaint and document the visit. Keep notes with the correct family member.', '/products/consultation.jpg', 'Consultation form with a demo patient record'],
       ['Write the prescription', 'Record the prescribed items and instructions alongside the current visit so the team can find them at follow-up.', '/products/prescription-editor.jpg', 'Prescription editor in the clinic demo'],
       ['Hand over to the dispensary', 'On Pro, the dispensing team can work through its own list of consultations and see which orders still need attention.', '/products/medical-desk.jpg', 'Pro dispensing desk with sample orders and statuses'],

@@ -28,14 +28,28 @@ for (const path of reachable) {
   for (const [,href] of pages.get(path).matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
     const target = new URL(href, origin + path);
     if (target.origin !== origin) continue;
+    if (/\.(png|jpe?g|webp)$/i.test(target.pathname)) {
+      assert.ok(fs.existsSync('dist' + target.pathname), href);
+      continue;
+    }
     assert.ok(paths.has(target.pathname), path + ' links to ' + href);
-    if (target.hash && catalogPaths.includes(path.slice(1))) {
+    if (target.hash && (catalogPaths.includes(path.slice(1)) || /^\/(guides|tools)(\/|$)/.test(target.pathname))) {
       assert.ok(pages.get(target.pathname).includes('id="' + target.hash.slice(1) + '"'), href);
     }
     reachable.add(target.pathname);
   }
 }
 for (const slug of catalogPaths) assert.ok(reachable.has('/' + slug), slug);
+for (const path of paths) {
+  if (!/^\/(guides|tools)(\/|$)/.test(path)) continue;
+  assert.ok(reachable.has(path), path);
+  const html = pages.get(path);
+  assert.match(html, /id="ats-page-jsonld"/);
+  assert.match(html, /name="description" content="[^"]+"/);
+  if (html.includes('href="/clinic-management-software"')) {
+    assert.doesNotMatch(html, /trivedi|\/portfolio\/homeopathy-|\/work\/homeopathy-clinic/i);
+  }
+}
 for (const [slug,page] of Object.entries(catalog)) {
   for (const [, , src, alt] of page.steps) {
     if (src.startsWith('/')) assert.ok(fs.existsSync('dist' + src) && alt.length, src);

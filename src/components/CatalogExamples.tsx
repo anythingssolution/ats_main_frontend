@@ -6,9 +6,9 @@ const money = (value: number) => '₹' + value.toLocaleString('en-IN');
 type Stage = [LucideIcon, string, string];
 const journeys = {
   'clinic-management-software': [
-    [Ticket, 'Reception', 'Token 12 is waiting in the OPD queue.'],
-    [Stethoscope, 'Doctor', 'The doctor opens visit history and records the prescription.'],
-    [ReceiptText, 'Billing', 'Reception records the fee and issues a receipt.'],
+    [Ticket, 'Booking', 'Choose a first consultation. Token #5 is available at about 17:28.'],
+    [ReceiptText, 'Reception', 'Approve the fee after discount, then check in when the patient arrives.'],
+    [Stethoscope, 'Doctor', 'Open token #5 from the queue, review visit history and record the prescription.'],
   ],
   'homeopathy-software': [
     [FilePenLine, 'Doctor', 'The doctor saves the prescription in the clinic’s format.'],
@@ -32,7 +32,7 @@ export const symbols = {
 export function ProductFlow({ slug }: { slug: typeof productPaths[number] }) {
   const items: [LucideIcon, string][] = slug === 'krishi-udhar'
     ? [[Boxes, 'स्टॉक'], [ReceiptText, 'बिल'], [HandCoins, 'उधार खाता']]
-    : [[Ticket, 'Token'], [Stethoscope, 'Visit'], [ReceiptText, 'Receipt']];
+    : [[Ticket, 'Token'], [ReceiptText, 'Check-in'], [Stethoscope, 'Visit']];
   return <div className="cat-flow" lang={slug === 'krishi-udhar' ? 'hi' : 'en'}>
     {items.map(([Icon, label], i) => <React.Fragment key={label}>
       {i > 0 && <ArrowRight aria-hidden />}
@@ -46,7 +46,7 @@ function Journey({ slug }: { slug: keyof typeof journeys }) {
   const stages = journeys[slug];
   const next = (current + 1) % stages.length;
   return <>
-    <small>Example · {slug === 'custom-erp-development' ? 'Refund #24' : slug === 'homeopathy-software' ? 'Order #08' : 'OPD token #12'}</small>
+    <small>Example · {slug === 'custom-erp-development' ? 'Refund #24' : slug === 'homeopathy-software' ? 'Order #08' : 'OPD token #5'}</small>
     <div className="cat-flow">{stages.map(([Icon, label], i) => <React.Fragment key={label}>
       {i > 0 && <ArrowRight aria-hidden />}
       <button aria-pressed={i === current} onClick={() => select(i)}><Icon aria-hidden />{label}</button>

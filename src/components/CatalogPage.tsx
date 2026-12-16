@@ -1,3 +1,4 @@
+import { topicFor } from '../resources/topics';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ArrowRight, ArrowLeft, Plus, Maximize2, X } from 'lucide-react';
 import { catalog, clinicPlans, clinicSite, shopSite, type Detail } from '../data/catalog';
@@ -202,6 +203,11 @@ function DetailPage({ slug }: { slug: DetailPath }) {
       <section className="cat-dark"><div className="cat-wrap cat-split cat-section">
         <h2>{page.question}</h2><p>{page.story}</p>
       </div></section>
+      {slug === clinic && <nav className="cat-wrap cat-actions" aria-label="Try clinic tasks">
+        <a className="cat-btn" href="/tools/opd-token-generator">Try token booking <ArrowRight /></a>
+        <a href="/tools/clinic-appointment-register">Plan a session ↗</a>
+        <a href="/guides/clinic-reception-staff">Try reception check-in ↗</a>
+      </nav>}
       <Showcase page={page} hindi={hindi} />
       {!custom && <Pricing isShop={hindi} />}
       <section className="cat-wrap cat-section cat-split">
@@ -241,7 +247,8 @@ export function CatalogPage({ slug }: { slug: CatalogPath }) {
     <main>{slug === 'products' ? <Products /> : <DetailPage slug={slug} />}</main>
     <footer className="cat-dark site-footer-grid"><div className="cat-wrap">
       <nav aria-label="More from ATS"><a href="/">Home</a><a href="/products">Products</a><a href="/#services">Services</a>
-        <a href="/#portfolio">Our work</a><a href="/privacy-policy">Privacy policy</a></nav>
+        <a href={slug === 'products' ? '/guides' : '/guides#' + topicFor(slug)}>Guides</a>
+        <a href="/tools">Free tools</a><a href="/#portfolio">Our work</a><a href="/privacy-policy">Privacy policy</a></nav>
       <a href="/" className="cat-mark">Any Things Solution</a>
       <small>© 2026 Any Things Solution · Raipur, India</small>
     </div></footer>

@@ -16,6 +16,7 @@ const { CatalogPage, catalogSeo } = require('../src/components/CatalogPage.tsx')
 const { catalog } = require('../src/data/catalog.ts');
 const { catalogPaths, productPaths } = require('../src/data/catalogRoutes.ts');
 
+const { ResourcePage, paths, resourceSeo } = require('../src/resources/ResourcePage.tsx');
 const template = readFileSync('dist/index.html', 'utf8');
 const urls = new Set();
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
@@ -40,6 +41,7 @@ function emit(seo, component, props = {}) {
     .replace(/<link rel="canonical" href="[^"]+"/, () => '<link rel="canonical" href="' + seo.url + '"')
     .replace(/<meta\s+(name|property)="([^"]+)"\s+content="[^"]*"/g, (tag, attr, key) =>
       Object.hasOwn(tags, key) ? `<meta ${attr}="${key}" content="${escape(tags[key])}"` : tag);
+  if (seo.jsonLd?.inLanguage === 'hi') html = html.replace('<html lang="en">','<html lang="hi">');
   if (seo.jsonLd) {
     const data = JSON.stringify(seo.jsonLd).replaceAll('<', '\\u003c');
     html = html.replace('</head>', () =>
@@ -76,6 +78,8 @@ for (const slug of Object.keys(services)) emit(serviceSeo(slug), ServicePage, { 
 for (const project of PROJECTS) emit(projectSeo(project), ProjectDetailPage, { slug: project.slug });
 emit(privacySeo(), PrivacyPolicyPage);
 for (const slug of catalogPaths) emit(catalogSeo(slug), CatalogPage, { slug });
+
+for (const path of paths) emit(resourceSeo(path), ResourcePage, { path });
 
 const entries = Array.from(urls, url => '  <url><loc>' + escape(url) + '</loc></url>');
 const sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
