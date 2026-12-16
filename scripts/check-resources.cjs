@@ -1,6 +1,7 @@
 // Run with node --require tsx/cjs scripts/check-resources.cjs
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { decisions } = require('../src/resources/decisions.ts');
 const { guides } = require('../src/resources/guides.ts');
 const { toolKeys, topics } = require('../src/resources/topics.ts');
 const {
@@ -13,9 +14,13 @@ const {
 
 assert.equal(guides.length, 58);
 assert.equal(toolKeys.length, 10);
+assert.deepEqual(Object.keys(decisions).sort(), guides.map(g => g.slug).sort());
+assert.equal(new Set(Object.values(decisions).flat()).size, guides.length * 3);
 const unique = new Set();
 for (const guide of guides) {
   const html = fs.readFileSync('dist/guides/' + guide.slug + '.html', 'utf8');
+  assert.match(html, /class="res-decision"/);
+  for (const text of decisions[guide.slug]) assert.ok(html.includes(text.replaceAll('&', '&amp;').replaceAll("'", "&#x27;")), guide.slug);
   assert(!unique.has(guide.answer));
   unique.add(guide.answer);
   assert(html.includes('href="/' + topics[guide.topic][1] + '"'), guide.slug);

@@ -39,6 +39,13 @@ for (const path of reachable) {
     reachable.add(target.pathname);
   }
 }
+assert.equal(reachable.size, paths.size, 'Every sitemap page needs a crawlable path from home');
+const { industries } = require('../src/data/industries.ts');
+for (const slug of Object.keys(industries)) {
+  const html = pages.get('/' + slug);
+  assert.ok(html.includes('aria-label="Example workflow"') && html.includes('href="' + industries[slug].destination + '"'), slug);
+  assert.doesNotMatch(html, /#undefined|noindex/i);
+}
 for (const slug of catalogPaths) assert.ok(reachable.has('/' + slug), slug);
 for (const path of paths) {
   if (!/^\/(guides|tools)(\/|$)/.test(path)) continue;

@@ -1,3 +1,4 @@
+import { industries } from './industries';
 export const services = {
   'software-development-raipur': {
     name: 'Custom Software Development',
@@ -77,6 +78,7 @@ export const services = {
     answer: 'Compare similar periods and track each service separately. A rise in qualified enquiries from the area you serve is more useful than a jump in visits from unrelated searches.',
     projects: [],
   },
+  ...industries,
 } as const;
 
 export function findService(slug: string) {

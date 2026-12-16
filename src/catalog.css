@@ -175,3 +175,19 @@
   .cat-flow button { font-size:.72rem; }
   .cat-hero .cat-actions a,.cat-products .cat-actions a { min-height:44px; display:inline-flex; align-items:center; }
 }
+
+.ats-options,.ats-reading { display:flex; gap:.5rem; flex-wrap:wrap; margin-block:1.25rem; }
+.ats-options button,.ats-reading a { padding:.6rem .95rem; border:1px solid var(--rule); border-radius:28px; font-size:.92rem; min-height:44px; display:flex; align-items:center; }
+.ats-options button[aria-pressed=true],.ats-reading a:hover { color:white; background:#101213; }
+.ats-reading { padding-bottom:2rem; }
+.ats-subtotal { margin-top:.75rem; background:var(--paper); padding:.55rem; font-variant-numeric:tabular-nums; font-weight:600; }
+.ats-track { display:grid; gap:.5rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); margin-top:1.5rem; }
+.ats-track button { border-top:3px solid var(--rule); text-align:left; padding:.7rem; font-weight:600; }
+.ats-track button[aria-pressed=true] { background:var(--paper); border-color:var(--accent); }
+.ats-track span { display:block; font:600 .8rem monospace; margin-bottom:.35rem; }
+@media(max-width:760px) {
+  .ats-track { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ats-track button { font-size:.88rem; }
+  .ats-options button { font-size:.84rem; padding:.45rem .68rem; }
+  .ats-subtotal { font-size:.8rem; }
+}

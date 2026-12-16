@@ -1,3 +1,5 @@
+import { industryFor } from '../data/industries';
+import { reading } from '../data/reading';
 import { topicFor } from '../resources/topics';
 import React, { useEffect } from 'react';
 import { services, findService } from '../data/services';
@@ -21,6 +23,8 @@ export function serviceSeo(slug: string) {
 
 export function ServicePage({ slug }: { slug: string }) {
   const service = findService(slug)!;
+  const brief = industryFor(slug);
+  const topic = brief?.topic ?? topicFor(slug);
   const examples: readonly string[] = service.projects;
   useEffect(() => {
     applyPageSeo(serviceSeo(slug));
@@ -38,6 +42,11 @@ export function ServicePage({ slug }: { slug: string }) {
           <p className="font-mono-custom text-xs uppercase tracking-[0.2em] text-brand">Raipur · Chhattisgarh</p>
           <h1 className="my-6 text-4xl font-bold leading-tight tracking-tight md:text-6xl">{service.name} in Raipur</h1>
           <p className="max-w-3xl text-lg leading-relaxed text-white/80">{service.intro}</p>
+          {brief && <ol aria-label="Example workflow" className="mt-10 grid gap-1 sm:grid-cols-3">
+            {brief.flow.map((step, i) => <li key={step} className="flex items-center gap-4 bg-white/10 p-5">
+              <span className="font-mono text-brand">0{i + 1}</span>{step}
+            </li>)}
+          </ol>}
         </header>
         {service.steps.map(([name, detail], index) => (
           <section key={name} className="grid gap-4 border-t border-white/20 py-8 md:grid-cols-[1fr_2fr]">
@@ -57,7 +66,9 @@ export function ServicePage({ slug }: { slug: string }) {
           ))}
         </section>}
         <nav className="flex flex-wrap gap-6 border-t border-white/20 pt-6" aria-label="Software options">
-          <a href={'/guides#' + topicFor(slug)}>Related guides ↗</a>
+          {brief && <a className="text-brand" href={brief.destination}>{brief.action} ↗</a>}
+          {topic && reading[topic].filter(([path]) => path !== '/' + slug).map(([path, label]) => <a key={path} href={path}>{label} ↗</a>)}
+          <a href={'/guides#' + topic}>Related guides ↗</a>
           <a href="/tools">Free tools ↗</a>
           <a href="/products">Explore ready-to-use products ↗</a>
           <a href="/products#custom">Custom development by industry ↗</a>

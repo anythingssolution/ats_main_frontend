@@ -1,3 +1,4 @@
+import { reading } from '../data/reading';
 import { topicFor } from '../resources/topics';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ArrowRight, ArrowLeft, Plus, Maximize2, X } from 'lucide-react';
@@ -108,18 +109,36 @@ function Products() {
   </>;
 }
 
+const clinicHindi = [
+  ['मरीज़ की बारी देखें', 'ब्रांच और सत्र चुनें। फीस देखकर बुकिंग मंज़ूर करें। मरीज़ आ जाए तो चेक-इन करें। अब डॉक्टर की सूची में उसकी बारी देखें।'],
+  ['सही मरीज़ का रिकॉर्ड खोलें', 'एक नंबर पर परिवार के कई सदस्य हो सकते हैं। पहले नाम मिलाएँ, फिर पिछली मुलाकात देखें और आज की शिकायत लिखें।'],
+  ['पर्चा तैयार करें', 'आज की मुलाकात में डॉक्टर दवा और निर्देश दर्ज करें। पर्चा देने से पहले मरीज़ का नाम और तारीख मिलाएँ।'],
+  ['दवा काउंटर पर जाँचें · Pro', 'अलग दवा काउंटर वाली क्लिनिक में कर्मचारी अपनी सूची में देखें कि किस मरीज़ की दवा देना बाकी है। यह सुविधा Pro प्लान में है।'],
+];
+
 function Showcase({ page, hindi }: { page: Detail; hindi: boolean }) {
   const [index, setIndex] = useState(0);
   const [enhanced, setEnhanced] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const start = useRef<[number, number] | null>(null);
+  const isClinic = page === catalog[clinic];
+  const [translate, setTranslate] = useState(false);
   const current = page.steps[index];
   const move = (direction: number) => setIndex(n => (n + direction + page.steps.length) % page.steps.length);
   useEffect(() => setEnhanced(true), []);
   return <section id="tour" className="cat-wrap cat-section">
-    <small>{page.brief ? 'Development scope' : 'Product tour'}</small>
-    <h2>{hindi ? 'दुकान का एक दिन' : page.brief ? 'What we can build.' : 'A day at the clinic.'}</h2>
-    <div className="cat-show">
+    <small>{page.brief ? 'Development scope' : hindi ? 'खाद बीज दुकान · हिन्दी डेमो' : 'Product tour'}</small>
+    {isClinic && <div className="ats-options" role="group" aria-label="Tour language">
+      <button aria-pressed={!translate} onClick={() => setTranslate(false)}>English</button>
+      <button lang="hi" aria-pressed={translate} onClick={() => setTranslate(true)}>हिन्दी में देखें</button>
+    </div>}
+    <h2 lang={hindi || translate ? 'hi' : 'en'}>{translate ? 'क्लिनिक में एक दिन' : hindi ? 'दुकान का एक दिन' : page.brief ? 'What we can build.' : 'A day at the clinic.'}</h2>
+    {!page.brief && <div className="ats-track" lang={translate || hindi ? 'hi' : 'en'}>
+      {page.steps.map(([name], i) => <button key={name} aria-pressed={i === index} onClick={() => setIndex(i)}>
+        <span>{pad(i + 1)}</span>{translate ? clinicHindi[i][0] : name}
+      </button>)}
+    </div>}
+    <div className="cat-show" lang={translate || hindi ? 'hi' : 'en'}>
       <div className="cat-sticky">
         <div className="cat-stage" onTouchStart={e => {
           const touch = e.touches[0]; start.current = [touch.clientX, touch.clientY];
@@ -134,9 +153,9 @@ function Showcase({ page, hindi }: { page: Detail; hindi: boolean }) {
           {current[2].startsWith('/') && <button className="cat-zoom" aria-label="Enlarge screenshot" onClick={() => dialog.current?.showModal()}><Maximize2 /></button>}
         </div>
         <div className="cat-controls">
-          <button aria-label="Previous step" onClick={() => move(-1)}><ArrowLeft /></button>
+          <button aria-label={translate || hindi ? 'पिछला कदम' : 'Previous step'} onClick={() => move(-1)}><ArrowLeft /></button>
           <small aria-live="polite">{pad(index + 1)} / {pad(page.steps.length)}<span className="sr-only"> {current[0]}</span></small>
-          <button aria-label="Next step" onClick={() => move(1)}><ArrowRight /></button>
+          <button aria-label={translate || hindi ? 'अगला कदम' : 'Next step'} onClick={() => move(1)}><ArrowRight /></button>
         </div>
         <dialog ref={dialog} aria-label={current[3]} onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
           <button aria-label="Close screenshot" onClick={() => dialog.current?.close()}><X /></button>
@@ -145,8 +164,8 @@ function Showcase({ page, hindi }: { page: Detail; hindi: boolean }) {
       </div>
       <div className="cat-steps" data-enhanced={enhanced}>
         {page.steps.map(([name, copy], i) => <article key={name} data-active={index === i}>
-          <button onClick={() => setIndex(i)} aria-pressed={index === i}><small>{pad(i + 1)}</small>{name}</button>
-          <p>{copy}</p>
+          <button onClick={() => setIndex(i)} aria-pressed={index === i}><small>{pad(i + 1)}</small>{translate ? clinicHindi[i][0] : name}</button>
+          <p>{translate ? clinicHindi[i][1] : copy}</p>
         </article>)}
       </div>
     </div>
@@ -156,6 +175,7 @@ function Showcase({ page, hindi }: { page: Detail; hindi: boolean }) {
 }
 
 function Pricing({ isShop }: { isShop: boolean }) {
+  const [months, setMonths] = useState(12);
   return <section className="cat-price" id="pricing"><div className="cat-wrap cat-section">
     <small>{isShop ? 'Krishi Udhar / Pricing' : 'Monthly plans'}</small>
     {isShop ? <>
@@ -165,10 +185,18 @@ function Pricing({ isShop }: { isShop: boolean }) {
         <a href={shopSite + '/videos/'}>हिन्दी वीडियो ↗</a><a href={shopSite + '/#login'}>लॉगिन ↗</a></div>
     </> : <>
       <h2>Choose a clinic plan.</h2>
+      <p>For a single doctor with up to two staff at one branch, start with Basic for OPD visits. Compare Pro if a separate dispensing team needs its own queue.</p>
+      <div className="ats-options" role="group" aria-label="Compare clinic subscription costs">
+        {[1, 12, 36].map(n => <button key={n} aria-pressed={months === n} onClick={() => setMonths(n)}>
+          {n === 1 ? '1 month' : n + ' months'}
+        </button>)}
+      </div>
       <div className="cat-plans">{clinicPlans.map(plan => <article key={plan.id}>
         <h3>{plan.name}</h3><strong>₹{plan.price.toLocaleString('en-IN')}</strong> / month
+        <div aria-live="polite" className="ats-subtotal">{months} × ₹{plan.price.toLocaleString('en-IN')} = ₹{(plan.price * months).toLocaleString('en-IN')}</div>
         <ul>{plan.features.map(item => <li key={item}>{item}</li>)}</ul><a className="cat-btn" href={clinicSite + '/clinic-signup?plan=' + plan.id + '&cycle=MONTHLY'}>Start {plan.name} <ArrowUpRight /></a>
       </article>)}</div>
+      <p>Estimates use today’s monthly rates. The period changes the comparison only. Confirm applicable taxes, data import, training and messaging charges with ATS before subscribing.</p>
       <a href={clinicSite + '/pricing'}>Compare all plan details ↗</a>
     </>}
   </div></section>;
@@ -176,6 +204,7 @@ function Pricing({ isShop }: { isShop: boolean }) {
 
 function DetailPage({ slug }: { slug: DetailPath }) {
   const page = catalog[slug];
+  const topic = topicFor(slug);
   const hindi = slug === shop;
   const custom = !!page.brief;
   const request = custom ? 'a quotation for ' + page.name : 'a demo of ' + page.name;
@@ -209,6 +238,9 @@ function DetailPage({ slug }: { slug: DetailPath }) {
         <a href="/guides/clinic-reception-staff">Try reception check-in ↗</a>
       </nav>}
       <Showcase page={page} hindi={hindi} />
+      {topic && <nav className="cat-wrap ats-reading" aria-label={hindi ? 'गाइड और टूल' : 'Related guides and tools'}>
+        {reading[topic].map(([path, label]) => <a key={path} href={path}>{label} ↗</a>)}
+      </nav>}
       {!custom && <Pricing isShop={hindi} />}
       <section className="cat-wrap cat-section cat-split">
         <h2>{hindi ? 'अक्सर पूछे गए सवाल' : 'Questions, answered.'}</h2>

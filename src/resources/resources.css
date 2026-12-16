@@ -714,3 +714,9 @@
   }
 }
 .opd-paper .opd-bar { height: 10px; margin-block: 12px; }
+
+.res-decision { margin-block: 2rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+.res .res-decision h2 { font-size: clamp(1.4rem,3vw,2rem); line-height: 1.25; }
+.res-decision > div { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 1rem; margin-top: 1rem; }
+.res .res-decision p { padding: 1.25rem; margin:0; background: var(--paper); color: var(--ink); }
+.res-decision b { display:grid; place-items:center; width:2rem; height:2rem; border-radius:50%; background:var(--ink); color:white; margin-bottom:.8rem; }

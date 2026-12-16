@@ -9,6 +9,7 @@ const { ServicePage, serviceSeo } = require('../src/components/ServicePage.tsx')
 const { ProjectDetailPage, projectSeo } = require('../src/components/ProjectDetailPage.tsx');
 const { PrivacyPolicyPage, privacySeo } = require('../src/components/PrivacyPolicyPage.tsx');
 const { PROJECTS } = require('../src/data/projects.ts');
+const { industries, industryFor } = require('../src/data/industries.ts');
 const { services } = require('../src/data/services.ts');
 const { homeSeo } = require('../src/lib/seo.ts');
 
@@ -74,12 +75,15 @@ function emit(seo, component, props = {}) {
 }
 
 emit(homeSeo, HeroSection, { isLoading: true, onReplayLoader() {} });
-for (const slug of Object.keys(services)) emit(serviceSeo(slug), ServicePage, { slug });
+for (const slug of Object.keys(services)) if (!industryFor(slug)) emit(serviceSeo(slug), ServicePage, { slug });
 for (const project of PROJECTS) emit(projectSeo(project), ProjectDetailPage, { slug: project.slug });
 emit(privacySeo(), PrivacyPolicyPage);
 for (const slug of catalogPaths) emit(catalogSeo(slug), CatalogPage, { slug });
 
 for (const path of paths) emit(resourceSeo(path), ResourcePage, { path });
+
+// Append new industry pages after the original sitemap entries.
+for (const slug of Object.keys(industries)) emit(serviceSeo(slug), ServicePage, { slug });
 
 const entries = Array.from(urls, url => '  <url><loc>' + escape(url) + '</loc></url>');
 const sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',

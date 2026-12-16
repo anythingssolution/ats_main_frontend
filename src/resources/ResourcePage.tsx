@@ -1,3 +1,4 @@
+import { decisions } from './decisions';
 import { ClinicVisual } from './ClinicDemos';
 import React, { useEffect, useState } from 'react';
 import {
@@ -170,7 +171,7 @@ function Directory({ isTools }: { isTools: boolean }) {
             .toLowerCase()
             .split(/\s+/)
             .every((word) =>
-              [r.title, r.answer, r.url.replaceAll('-', ' '), topics[key][0], searchHints[key]]
+              [r.title, r.answer, r.url.replaceAll('-', ' '), 'slug' in r ? decisions[r.slug]?.[0] : '', topics[key][0], searchHints[key]]
                 .join(' ')
                 .toLowerCase()
                 .includes(word),
@@ -381,6 +382,15 @@ export function ResourcePage({ path }: { path: string }) {
                     <ClinicVisual slug={g.slug} />
                   ))}
                 <Walkthrough guide={g} />
+                <section className="res-decision">
+                  <h2>{decisions[g.slug][0]}</h2>
+                  <div>{decisions[g.slug].slice(1).map((text, i) => (
+                    <p key={text}><b aria-hidden="true">{i ? 'B' : 'A'}</b>{text}</p>
+                  ))}</div>
+                  {(clinic || hi) && <a className="res-jump" href={'/' + topics[g.topic][1] + '#tour'}>
+                    {hi ? 'बिल से स्टॉक तक · हिन्दी डेमो' : 'Clinic walkthrough · हिन्दी में देखें'} ↗
+                  </a>}
+                </section>
                 {demos[g.slug] && <CatalogExample slug={demos[g.slug]!} />}
                 {photo && (
                   <figure>

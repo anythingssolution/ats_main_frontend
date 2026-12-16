@@ -95,9 +95,15 @@ function Ledger({ slug }: { slug: keyof typeof ledgers }) {
     <input id="received" type="range" min="0" max={spec.max} step={spec.step} value={amount}
       aria-valuetext={format(amount)} onChange={e => setAmount(Number(e.target.value))} />
     <div className="cat-scale"><span>{format(0)}</span>{shop ? 'रकम बदलकर देखें' : 'Drag to try'}<span>{format(spec.max)}</span></div>
+    {shop && <div className="ats-options" role="group" aria-label="आज कितना मिला?">
+      {[0, 1000, opening].map(value => <button key={value} aria-pressed={amount === value} onClick={() => setAmount(value)}>
+        {value === 0 ? 'पूरा उधार' : value === opening ? 'पूरा मिला' : '₹1,000 मिले'}
+      </button>)}
+    </div>}
     <output htmlFor="received">
       {shop && <div className="cat-row">इस बिल पर बाकी <strong>{money(opening - amount)}</strong></div>}
       <div className="cat-row">{spec.total}<strong>{format(balance)}</strong></div>
+      {shop && <p>{amount === opening ? 'आज का बिल चुक गया। पुराना ₹3,000 अभी बाकी है।' : 'पुराना ₹3,000 और आज का ' + money(opening - amount) + ' जोड़कर कुल बाकी दिखाया है।'}</p>}
       {stock && <div>{balance < 30 ? format(30 - balance) + ' below minimum' : 'Minimum met · 30 bags'}</div>}
     </output>
   </>;
