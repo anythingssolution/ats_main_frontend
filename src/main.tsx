@@ -1,3 +1,5 @@
+import {CookieBanner} from './components/CookieBanner';
+import {initAnalytics} from './lib/analytics';
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import {isCatalogPath} from './data/catalogRoutes';
@@ -22,6 +24,8 @@ async function mount() {
     page = <App />;
   }
   const root = createRoot(document.getElementById('root')!);
-  root.render(<StrictMode>{page}</StrictMode>);
+  const publicPage = slug !== 'tools/qr' && slug !== 'qr';
+  if (publicPage) initAnalytics();
+  root.render(<StrictMode>{page}{publicPage && <CookieBanner />}</StrictMode>);
 }
 void mount();

@@ -725,11 +725,12 @@ export const PrivacyPolicyPage: React.FC = () => {
                     </span>
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-white/70">
-                    Google Analytics is a web analytics service offered by Google that tracks and reports website traffic.
-                    Google uses the data collected to track and monitor the use of Our Service. This data is shared with
-                    other Google services. Google may use the collected data to contextualise and personalise the ads of its
-                    own advertising network.
+                    With your permission, ATS uses Google Analytics to measure page views and clicks on
+                    contact, demo and signup links. You can change your choice at any time.
                   </p>
+                  <button type="button" className="mt-3 cursor-pointer underline" onClick={() => {
+                    window.dispatchEvent(new Event('ats:cookie-settings'));
+                  }}>Change analytics cookie settings</button>
                   <p className="mt-2 text-sm leading-relaxed text-white/70">
                     You can opt out of making Your activity on the Service available to Google Analytics by installing the
                     Google Analytics opt-out browser add-on. The add-on prevents the Google Analytics JavaScript (ga.js,

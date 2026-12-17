@@ -1,32 +1,34 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Check, Cookie } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { analyticsChoice, saveAnalyticsChoice } from '../lib/analytics';
 
-export const CookieBanner: React.FC = () => {
-  const [accepted, setAccepted] = useState(false);
-
+export function CookieBanner() {
+  const [visible, setVisible] = useState(() => analyticsChoice() === null);
+  useEffect(() => {
+    const show = () => setVisible(true);
+    const refresh = () => setVisible(analyticsChoice() === null);
+    window.addEventListener('ats:cookie-settings', show);
+    window.addEventListener('storage', refresh);
+    return () => {
+      window.removeEventListener('ats:cookie-settings', show);
+      window.removeEventListener('storage', refresh);
+    };
+  }, []);
+  if (!visible) return null;
+  const hindi = document.documentElement.lang === 'hi' || /^\/krishi-udhar\/?$/.test(location.pathname);
+  const choose = (choice: 'allow' | 'decline') => {
+    saveAnalyticsChoice(choice);
+    setVisible(false);
+  };
   return (
-    <AnimatePresence>
-      {!accepted && (
-        <motion.div
-          initial={{ y: 50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 40, opacity: 0 }}
-          transition={{ duration: 0.5, delay: 0.8 }}
-          className="flex items-center gap-4 bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-full border border-neutral-200/90 shadow-lg text-xs font-mono-custom tracking-widest text-neutral-500 uppercase select-none"
-        >
-          <div className="flex items-center gap-1.5">
-            <span>THIS WEBSITE USES <strong className="font-semibold text-black">COOKIES</strong></span>
-          </div>
-
-          <button
-            onClick={() => setAccepted(true)}
-            className="flex items-center bg-[#e5e5e5] hover:bg-neutral-300 text-neutral-800 text-[10px] font-mono-custom uppercase tracking-widest font-bold px-4 py-1.5 rounded-full transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
-          >
-            <span>ACCEPT</span>
-          </button>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <aside lang={hindi ? 'hi' : 'en'} aria-label={hindi ? 'कुकी विकल्प' : 'Analytics cookies'}
+      className="fixed bottom-3 left-3 z-[80] w-[min(22rem,calc(100%-1.5rem))] rounded-2xl border border-black/10 bg-white p-4 text-sm text-neutral-900 shadow-xl print:hidden">
+      <p>{hindi ? 'क्या हम पेज और बटन का उपयोग समझने के लिए Google Analytics कुकीज़ इस्तेमाल कर सकते हैं?' :
+        'Allow Google Analytics cookies to measure page visits and button clicks?'}</p>
+      <div className="mt-3 flex items-center gap-2">
+        <a href="/privacy-policy#analytics" className="mr-auto underline">{hindi ? 'जानकारी' : 'Privacy'}</a>
+        <button className="cursor-pointer rounded-full border px-4 py-2" onClick={() => choose('decline')}>{hindi ? 'नहीं' : 'Decline'}</button>
+        <button className="cursor-pointer rounded-full bg-black px-4 py-2 text-white" onClick={() => choose('allow')}>{hindi ? 'अनुमति दें' : 'Allow'}</button>
+      </div>
+    </aside>
   );
-};
+}
