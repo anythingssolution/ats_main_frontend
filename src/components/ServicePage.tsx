@@ -1,3 +1,5 @@
+import { BuyingGuide } from './BuyingGuide';
+import { draftUrl, atsPhone } from '../lib/enquiry';
 import { BuyerQuestions } from './BuyerQuestions';
 import { IndustryDemo } from './IndustryDemo';
 import { industryFor } from '../data/industries';
@@ -44,6 +46,11 @@ export function ServicePage({ slug }: { slug: string }) {
           <p className="font-mono-custom text-xs uppercase tracking-[0.2em] text-brand">Raipur · Chhattisgarh</p>
           <h1 className="my-6 text-4xl font-bold leading-tight tracking-tight md:text-6xl">{service.name} in Raipur</h1>
           <p className="max-w-3xl text-lg leading-relaxed text-white/80">{service.intro}</p>
+          <nav aria-label="Project enquiry" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold">
+            <a className="rounded-full bg-white px-5 py-3 text-black" data-placement="service"
+              href={draftUrl('whatsapp', 'Hello ATS, I am interested in ' + service.name + '. What details do you need for an estimate?')}>Ask for an estimate on WhatsApp ↗</a>
+            <a className="py-3 underline underline-offset-4" data-placement="service" href={'tel:+' + atsPhone}>Call ATS</a>
+          </nav>
           {brief && <ol aria-label="Example workflow" className="mt-10 grid gap-1 sm:grid-cols-3">
             {brief.flow.map((step, i) => <li key={step} className="flex items-center gap-4 bg-white/10 p-5">
               <span className="font-mono text-brand">0{i + 1}</span>{step}
@@ -51,6 +58,7 @@ export function ServicePage({ slug }: { slug: string }) {
           </ol>}
           <IndustryDemo slug={slug} />
         </header>
+        <BuyingGuide slug={slug} />
         {service.steps.map(([name, detail], index) => (
           <section key={name} className="grid gap-4 border-t border-white/20 py-8 md:grid-cols-[1fr_2fr]">
             <h2 className="text-xl font-semibold"><span className="mr-3 text-brand">0{index + 1}</span>{name}</h2>

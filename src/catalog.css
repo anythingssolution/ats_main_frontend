@@ -208,3 +208,8 @@ nav.ats-videos a { display:flex; gap:14px; align-items:center; padding:18px; col
 .ats-slip .cat-actions { margin-top:12px; }
 .cat-example .cat-btn:disabled { opacity:.5; cursor:default; }
 .cat-seats button:disabled[aria-pressed=true] { color:white; background:#101213; text-decoration:none; }
+
+.ats-compare { --rule:#10121355; margin-block:2rem; padding:clamp(18px,3vw,38px); border-radius:18px; color:#101213; background:var(--paper,#f0f6f6); }
+section.ats-compare h2 { font-size:clamp(1.4rem,2.4vw,2.1rem); line-height:1.2; font-weight:600; }
+section.ats-compare p { max-width:76ch; line-height:1.65; }
+.ats-compare button { cursor:pointer; }

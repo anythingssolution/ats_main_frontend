@@ -1,6 +1,6 @@
 // Test without sending traffic to Google.
 const assert = require('node:assert/strict');
-const { initAnalytics, saveAnalyticsChoice } = require('../src/lib/analytics.ts');
+const { trackDraft, initAnalytics, saveAnalyticsChoice } = require('../src/lib/analytics.ts');
 const scripts = [];
 let click;
 global.window = new EventTarget();
@@ -40,8 +40,22 @@ const links = [
 for (const [url] of links) click({ target: new Element(url) });
 assert.deepEqual(window.dataLayer.filter(x => x[0] === 'event').map(x => x[1]), links.map(x => x[1]));
 assert(!JSON.stringify(window.dataLayer).includes('private'));
+const { draftUrl } = require('../src/lib/enquiry.ts');
+for (const channel of ['whatsapp', 'email']) {
+  const url = new URL(draftUrl(channel, '  नमस्ते ATS & stock #1? ', 'Test', 'private+demo@example.org'));
+  assert.equal(url.searchParams.get(channel === 'email' ? 'body' : 'text'), 'नमस्ते ATS & stock #1?\nTest\nprivate+demo@example.org');
+  assert.equal(channel === 'email' ? url.pathname : url.host + url.pathname, channel === 'email' ? 'anythingssolution@gmail.com' : 'wa.me/916261870100');
+  trackDraft(channel);
+  assert.deepEqual([...window.dataLayer.at(-1)], ['event', 'enquiry_draft', { channel }]);
+}
+const enquiry = new Element('https://wa.me/916261870100?text=private');
+enquiry.url.dataset = {placement: 'service'};
+click({target: enquiry});
+assert.deepEqual([...window.dataLayer.at(-1)], ['event', 'whatsapp_click', {placement: 'service'}]);
+assert(!JSON.stringify(window.dataLayer).includes('private'));
 const length = window.dataLayer.length;
 saveAnalyticsChoice('decline');
+trackDraft('email');
 click({target:new Element(links[0][0])});
 assert.equal(window.dataLayer.length,length);
 assert.equal(window['ga-disable-G-VTL9VHWENY'],true);

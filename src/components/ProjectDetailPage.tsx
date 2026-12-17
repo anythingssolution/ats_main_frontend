@@ -1,3 +1,4 @@
+import { draftUrl } from '../lib/enquiry';
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { getProject, resolveProjectSlug, type Project } from '../data/projects';
@@ -236,6 +237,20 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
             Free during beta · future price not announced
           </p>
         ) : null}
+
+        {project.slug === 'krishi-udhar' && (
+          <nav lang="hi" aria-label="कृषि उधार" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-base">
+            <a className="rounded-full bg-white px-5 py-3 text-black" href="/krishi-udhar">बिल और उधार के वीडियो देखें ↗</a>
+            <a className="py-3 underline underline-offset-4" href="/tools/udhar-calculator">बाकी रकम निकालें</a>
+            <a className="py-3 underline underline-offset-4" data-placement="project" href={draftUrl('whatsapp', 'नमस्ते ATS, मेरी कृषि दुकान के लिए बिल और उधार का डेमो चाहिए।')}>WhatsApp पर डेमो माँगें ↗</a>
+          </nav>
+        )}
+        {project.slug === 'mathur-cineplex' && (
+          <nav aria-label="Box office resources" className="mt-6 flex flex-wrap gap-6 underline underline-offset-4">
+            <a href="/cinema-management-software">Try seat selection and ticket reprints ↗</a>
+            <a href="/tools/cinema-revenue-calculator">Estimate show revenue ↗</a>
+          </nav>
+        )}
 
         <div className="mt-12 overflow-hidden border border-white/10">
           <img

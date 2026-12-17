@@ -1,14 +1,17 @@
+import { draftUrl } from '../lib/enquiry';
+import { trackDraft } from '../lib/analytics';
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Mail, MapPin, Phone, X } from 'lucide-react';
+import { Mail, MapPin, Phone, X } from 'lucide-react';
 
 interface ContactModalProps {
   isOpen: boolean;
+  initialEmail?: string;
   onClose: () => void;
 }
 
-export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
+export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, initialEmail }) => {
   useEffect(() => {
     if (!isOpen) return;
 
@@ -77,7 +80,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               </button>
             </div>
 
-            <div className="relative grid flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-12">
+            <div className="relative grid min-h-0 flex-1 grid-cols-1 overflow-y-auto overscroll-contain lg:grid-cols-12">
               <div className="border-b border-white/10 px-6 py-6 md:px-8 lg:col-span-5 lg:border-b-0 lg:border-r">
                 <p className="max-w-[22rem] text-[15px] leading-relaxed text-white/50">
                   Have a project in mind? Tell us what you want to grow — we&apos;ll map the digital path.
@@ -131,7 +134,23 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
               <form
                 className="px-6 py-6 md:px-8 lg:col-span-7"
-                onSubmit={(event) => event.preventDefault()}
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  const form = event.currentTarget;
+                  const field = form.querySelector('textarea')!;
+                  if (!field.value.trim()) {
+                    field.setCustomValidity('Please describe your project.');
+                    field.reportValidity();
+                    return;
+                  }
+                  const data = new FormData(form);
+                  const submitter = (event.nativeEvent as SubmitEvent).submitter;
+                  const channel = submitter?.getAttribute('value') === 'whatsapp' ? 'whatsapp' : 'email';
+                  const url = draftUrl(channel, field.value, String(data.get('name') || ''), String(data.get('email') || ''));
+                  trackDraft(channel);
+                  if (channel === 'email') window.location.assign(url);
+                  else window.open(url, '_blank', 'noopener,noreferrer');
+                }}
               >
                 <div className="mb-8 flex items-end justify-between gap-4">
                   <h3 className="font-syne text-xl font-semibold tracking-tight md:text-2xl">Send a message</h3>
@@ -145,7 +164,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                     <span className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/40">Name</span>
                     <input
                       type="text"
-                      name="name"
+                      name="name" maxLength={80}
                       autoComplete="name"
                       placeholder="Your name"
                       className="mt-3 w-full border-0 border-b border-white/20 bg-transparent pb-3 text-[15px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-brand"
@@ -155,7 +174,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                     <span className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/40">Email</span>
                     <input
                       type="email"
-                      name="email"
+                      name="email" defaultValue={initialEmail} maxLength={160}
                       autoComplete="email"
                       placeholder="you@studio.com"
                       className="mt-3 w-full border-0 border-b border-white/20 bg-transparent pb-3 text-[15px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-brand"
@@ -166,20 +185,21 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                 <label className="mt-7 block">
                   <span className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/40">Project</span>
                   <textarea
-                    name="message"
+                    name="message" required maxLength={600}
+                    onInput={e => e.currentTarget.setCustomValidity('')}
                     rows={4}
                     placeholder="What do you want to build?"
                     className="mt-3 w-full resize-none border-0 border-b border-white/20 bg-transparent pb-3 text-[15px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-brand"
                   />
                 </label>
 
-                <button
-                  type="submit"
-                  className="mt-8 inline-flex items-center gap-3 bg-white px-8 py-3.5 font-mono-custom text-xs uppercase tracking-[0.28em] text-black transition-transform hover:scale-[1.03] active:scale-95"
-                >
-                  <span>Send Message</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
+                <p className="mt-4 text-sm leading-6 text-white/75">
+                  Name and email are optional. Your details open in the app you choose. Review the draft and press Send there. Please leave out patient or account details.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <button type="submit" value="email" className="cursor-pointer bg-white px-5 py-3 text-sm font-semibold text-black">Open email draft ↗</button>
+                  <button type="submit" value="whatsapp" className="cursor-pointer border border-white/60 px-5 py-3 text-sm font-semibold">Open WhatsApp ↗</button>
+                </div>
               </form>
             </div>
           </motion.div>

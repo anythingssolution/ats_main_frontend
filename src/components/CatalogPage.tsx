@@ -1,3 +1,4 @@
+import { BuyingGuide } from './BuyingGuide';
 import { BuyerQuestions } from './BuyerQuestions';
 import { ShopTutorial } from './ShopTutorial';
 import { reading } from '../data/reading';
@@ -239,6 +240,7 @@ function DetailPage({ slug }: { slug: DetailPath }) {
         <a href="/tools/clinic-appointment-register">Plan a session ↗</a>
         <a href="/guides/clinic-reception-staff">Try reception check-in ↗</a>
       </nav>}
+      {(slug === clinic || slug === 'cinema-management-software') && <div className="cat-wrap"><BuyingGuide slug={slug} /></div>}
       {hindi && <div className="cat-wrap"><ShopTutorial /></div>}
       <Showcase page={page} hindi={hindi} />
       {topic && <nav className="cat-wrap ats-reading" aria-label={hindi ? 'गाइड और टूल' : 'Related guides and tools'}>

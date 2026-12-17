@@ -19,6 +19,11 @@ function tag(..._args: unknown[]) {
   (host.dataLayer ??= []).push(arguments);
 }
 
+// Only count the handoff. Delivery happens outside this site.
+export function trackDraft(channel: 'email' | 'whatsapp') {
+  if (enabled) tag('event', 'enquiry_draft', { channel });
+}
+
 function trackAction(event: MouseEvent) {
   if (!enabled || !(event.target instanceof Element)) return;
   const link = event.target.closest<HTMLAnchorElement>('a[href]');
@@ -34,7 +39,12 @@ function trackAction(event: MouseEvent) {
     if (link.hash === '#register') action = 'shop_signup_click';
     if (new URL(link.href).searchParams.get('demo') === '1') action = 'shop_demo_click';
   }
-  if (action) tag('event', action);
+  if (action) {
+    const placement = link.dataset?.placement;
+    if (placement === 'service' || placement === 'project' || placement === 'home' || placement === 'product') {
+      tag('event', action, { placement });
+    } else tag('event', action);
+  }
 }
 
 function enableAnalytics() {

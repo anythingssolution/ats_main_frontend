@@ -29,6 +29,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
   const servicesRef = useRef<HTMLElement>(null);
   /** true = light nav text (sitting over a dark section) */
   const [navOnDark, setNavOnDark] = useState(false);
+  const [initialEmail, setInitialEmail] = useState('');
   const [contactOpen, setContactOpen] = useState(false);
 
   const scrollToSection = (id: string) => {
@@ -957,6 +958,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
               className="lg:col-span-4 lg:justify-self-end lg:max-w-[22rem]"
               onSubmit={(e) => {
                 e.preventDefault();
+                setInitialEmail(String(new FormData(e.currentTarget).get('project-email') || ''));
                 setContactOpen(true);
               }}
             >
@@ -979,11 +981,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                 <button
                   type="submit"
                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black text-white transition-transform hover:scale-105"
-                  aria-label="Send"
+                  aria-label="Continue to project enquiry"
                 >
                   <ArrowDown className="h-3.5 w-3.5" />
                 </button>
               </label>
+              <a data-placement="home" className="mt-4 inline-flex py-2 text-sm underline underline-offset-4" href="https://wa.me/916261870100?text=Hello%20ATS%2C%20can%20we%20discuss%20my%20project%3F">Discuss your project on WhatsApp ↗</a>
             </form>
           </div>
         </div>
@@ -1069,7 +1072,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
         </div>
       </footer>
 
-      <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
+      <ContactModal initialEmail={initialEmail} isOpen={contactOpen} onClose={() => { setContactOpen(false); setInitialEmail(''); }} />
 
     </div>
   );
