@@ -1,3 +1,4 @@
+import { ShopTutorial } from '../components/ShopTutorial';
 import { decisions } from './decisions';
 import { ClinicVisual } from './ClinicDemos';
 import React, { useEffect, useState } from 'react';
@@ -381,6 +382,7 @@ export function ResourcePage({ path }: { path: string }) {
                   ) : (
                     <ClinicVisual slug={g.slug} />
                   ))}
+                <ShopTutorial guide={g.slug} />
                 <Walkthrough guide={g} />
                 <section className="res-decision">
                   <h2>{decisions[g.slug][0]}</h2>

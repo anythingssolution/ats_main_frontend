@@ -74,3 +74,26 @@ for (const link of ['/demo', '/pricing', '/clinic-signup', '/clinic-signup?plan=
 for (const link of ['/#register', '/?demo=1#app', '/videos/'])
   assert.ok(pages.get('/krishi-udhar').includes(shopSite + link), link);
 console.log('Verified ' + paths.size + ' pages and ' + catalogPaths.length + ' catalog routes, screenshots, schema, links and contact destinations.');
+
+const { buyerQuestions } = require('../src/data/buyerQuestions.ts');
+const { services } = require('../src/data/services.ts');
+const questions = new Set();
+for (const slug of [...Object.keys(services), ...productPaths, ...customPaths]) {
+  const html = pages.get('/' + slug);
+  const cards = [...html.matchAll(/<article lang="(?:en|hi)"><h3>(.*?)<\/h3><p>(.*?)<\/p><a href="([^"]+)">/gs)];
+  assert.equal(cards.length, 3, slug);
+  for (const [i, [question, answer, link]] of buyerQuestions[slug].entries()) {
+    assert.ok(!questions.has(question), question);
+    questions.add(question);
+    assert.ok(paths.has(link) && link !== '/' + slug, link);
+    const escaped = [question, answer].map(t => t.replaceAll('&', '&amp;').replaceAll("'", '&#x27;').replaceAll('"', '&quot;'));
+    assert.deepEqual(cards[i].slice(1), [...escaped, link], slug);
+  }
+}
+const videoLinks = html => [...html.matchAll(/href="(https:\/\/krishiudhar\.com\/videos\/[^"]+\/)"/g)].map(m => m[1]);
+const videos = new Set(videoLinks(pages.get('/krishi-udhar')));
+assert.equal(videos.size, 7);
+const lessons = [...pages].filter(([path]) => path.startsWith('/guides/')).flatMap(([, html]) => videoLinks(html));
+assert.equal(lessons.length, 9);
+assert.deepEqual(new Set(lessons), videos);
+console.log('Verified ' + questions.size + ' distinct buyer questions, answer links and seven Hindi tutorials across nine guides.');

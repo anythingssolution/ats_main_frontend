@@ -57,6 +57,7 @@ function Journey({ slug }: { slug: keyof typeof journeys }) {
 }
 
 function Cinema() {
+  const [ticket, setTicket] = useState<'draft' | 'issued' | 'copy'>('draft');
   const [selected, choose] = useState(['B2', 'B3']);
   return <>
     <small>Example · Select seats · ₹150 each</small>
@@ -64,12 +65,21 @@ function Cinema() {
     <div className="cat-seats">{['A', 'B', 'C'].flatMap(row => [1,2,3,4,5].map(number => {
       const id = row + number;
       const sold = ['A2','C4','C5'].includes(id);
-      return <button key={id} disabled={sold} aria-label={id + (sold ? ' sold' : '')} aria-pressed={selected.includes(id)}
+      return <button key={id} disabled={sold || ticket !== 'draft'} aria-label={id + (sold ? ' sold' : '')} aria-pressed={selected.includes(id)}
         onClick={() => choose(ids => ids.includes(id) ? ids.filter(item => item !== id) : [...ids, id])}>
         <Armchair aria-hidden />{id}
       </button>;
     }))}</div>
     <div className="cat-row">Grey seats sold <strong aria-live="polite">{selected.length} × ₹150 = {money(selected.length * 150)}</strong></div>
+    {ticket === 'draft'
+      ? <button className="cat-btn" disabled={!selected.length} onClick={() => setTicket('issued')}>Issue sample ticket</button>
+      : <div className="ats-slip">
+          <p role="status">Demo #001 · {ticket === 'issued' ? 'Original' : 'Duplicate'} · {selected.join(', ')}</p>
+          <div className="cat-actions">
+            {ticket === 'issued' && <button className="cat-btn" onClick={() => setTicket('copy')}>Preview reprint</button>}
+            <button onClick={() => { choose(['B2', 'B3']); setTicket('draft'); }}>Reset ticket</button>
+          </div>
+        </div>}
   </>;
 }
 

@@ -1,3 +1,5 @@
+import { BuyerQuestions } from './BuyerQuestions';
+import { ShopTutorial } from './ShopTutorial';
 import { reading } from '../data/reading';
 import { topicFor } from '../resources/topics';
 import React, { useEffect, useRef, useState } from 'react';
@@ -237,6 +239,7 @@ function DetailPage({ slug }: { slug: DetailPath }) {
         <a href="/tools/clinic-appointment-register">Plan a session ↗</a>
         <a href="/guides/clinic-reception-staff">Try reception check-in ↗</a>
       </nav>}
+      {hindi && <div className="cat-wrap"><ShopTutorial /></div>}
       <Showcase page={page} hindi={hindi} />
       {topic && <nav className="cat-wrap ats-reading" aria-label={hindi ? 'गाइड और टूल' : 'Related guides and tools'}>
         {reading[topic].map(([path, label]) => <a key={path} href={path}>{label} ↗</a>)}
@@ -246,6 +249,7 @@ function DetailPage({ slug }: { slug: DetailPath }) {
         <h2>{hindi ? 'अक्सर पूछे गए सवाल' : 'Questions, answered.'}</h2>
         <div>{page.faq.map(([q,a]) => <details key={q}><summary>{q}<Plus /></summary><p>{a}</p></details>)}</div>
       </section>
+      <div className="cat-wrap"><BuyerQuestions slug={slug} /></div>
     </div>
     <section id="enquiry" className="cat-dark"><div className="cat-wrap cat-section">
       <small>Any Things Solution · Raipur</small>

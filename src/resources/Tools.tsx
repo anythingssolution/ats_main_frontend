@@ -21,6 +21,19 @@ function Print({ label = 'Print / Save PDF' }: { label?: string }) {
     </button>
   );
 }
+const budgets = {
+  'website-cost-calculator': [
+    ['Five-page site', [2, 2000, 5, 500, 8000, 2500]],
+    ['Product catalogue', [3, 2000, 12, 500, 14000, 2500]],
+    ['Catalogue with checkout', [5, 2000, 15, 500, 26000, 2500]],
+  ],
+  'app-cost-calculator': [
+    ['Android pilot', [6, 1, 5, 1, 3, 3000]],
+    ['Android + iOS', [6, 1, 5, 2, 3, 3000]],
+    ['Two platforms with admin tools', [10, 1, 10, 2, 3, 3000]],
+  ],
+} as const;
+
 function Calculator({ id, guide }: { id: CalcKey; guide?: string }) {
   const spec: CalculatorSpec = calculators[id];
   const example = guide && guideExamples[guide];
@@ -30,11 +43,20 @@ function Calculator({ id, guide }: { id: CalcKey; guide?: string }) {
       : spec.fields.map((field) => String(field[1])),
   );
   const result = calculation(id, values);
+  const samples = id === 'website-cost-calculator' || id === 'app-cost-calculator' ? budgets[id] : null;
   return (
     <>
       {id.includes('cost') && (
         <b>Illustrative inputs only. Enter your own rates. This is not an ATS quote.</b>
       )}
+      {samples && <fieldset>
+        <legend>Load a sample budget · replaces the numbers below</legend>
+        <div className="flex flex-wrap gap-2">
+          {samples.map(([name, inputs]) => <button key={name} type="button"
+            aria-pressed={inputs.every((n, i) => String(n) === values[i])}
+            onClick={() => set(inputs.map(String))}>{name}</button>)}
+        </div>
+      </fieldset>}
       <div className="res-fields">
         {spec.fields.map(([label, , max, step = 1], i) => (
           <label key={label}>

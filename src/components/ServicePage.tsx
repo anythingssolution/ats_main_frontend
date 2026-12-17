@@ -1,3 +1,5 @@
+import { BuyerQuestions } from './BuyerQuestions';
+import { IndustryDemo } from './IndustryDemo';
 import { industryFor } from '../data/industries';
 import { reading } from '../data/reading';
 import { topicFor } from '../resources/topics';
@@ -47,6 +49,7 @@ export function ServicePage({ slug }: { slug: string }) {
               <span className="font-mono text-brand">0{i + 1}</span>{step}
             </li>)}
           </ol>}
+          <IndustryDemo slug={slug} />
         </header>
         {service.steps.map(([name, detail], index) => (
           <section key={name} className="grid gap-4 border-t border-white/20 py-8 md:grid-cols-[1fr_2fr]">
@@ -54,6 +57,7 @@ export function ServicePage({ slug }: { slug: string }) {
             <p className="leading-7 text-white/75">{detail}</p>
           </section>
         ))}
+        <BuyerQuestions slug={slug as keyof typeof services} />
         <section className="my-8 bg-white p-6 text-black md:p-10">
           <h2 className="text-2xl font-bold">{service.question}</h2>
           <p className="my-5 max-w-3xl leading-7">{service.answer}</p>
