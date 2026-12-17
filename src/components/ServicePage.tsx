@@ -1,3 +1,4 @@
+import { ServiceFlow } from './ServiceFlow';
 import { BuyingGuide } from './BuyingGuide';
 import { draftUrl, atsPhone } from '../lib/enquiry';
 import { BuyerQuestions } from './BuyerQuestions';
@@ -56,6 +57,7 @@ export function ServicePage({ slug }: { slug: string }) {
               <span className="font-mono text-brand">0{i + 1}</span>{step}
             </li>)}
           </ol>}
+          {!brief && <ServiceFlow slug={slug} />}
           <IndustryDemo slug={slug} />
         </header>
         <BuyingGuide slug={slug} />

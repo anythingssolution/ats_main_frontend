@@ -300,7 +300,7 @@ export const TiltPortfolioSection: React.FC = () => {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <h2
                 id="portfolio-heading"
-                className="font-mono-custom text-[10px] uppercase tracking-[0.35em] text-white/50"
+                className="font-mono-custom text-[10px] uppercase tracking-[0.35em] text-white/70"
               >
                 Portfolio
               </h2>
@@ -315,7 +315,7 @@ export const TiltPortfolioSection: React.FC = () => {
               <h3 className="font-syne text-xl font-bold uppercase tracking-tight text-white line-clamp-1">
                 {activeMobileProject.title}
               </h3>
-              <span className="font-mono-custom text-[10px] uppercase tracking-wider text-white/50 shrink-0">
+              <span className="font-mono-custom text-[10px] uppercase tracking-wider text-white/70 shrink-0">
                 {activeMobileProject.year}
               </span>
             </div>
@@ -444,7 +444,7 @@ export const TiltPortfolioSection: React.FC = () => {
 
             {/* Swipe guide & Chevrons */}
             <div className="flex items-center gap-2.5">
-              <span className="font-mono-custom text-[9px] uppercase tracking-[0.25em] text-white/45">
+              <span className="font-mono-custom text-[9px] uppercase tracking-[0.25em] text-white/70">
                 (SWIPE / TAP)
               </span>
               <div className="flex items-center gap-1">
@@ -479,7 +479,7 @@ export const TiltPortfolioSection: React.FC = () => {
           ========================================================================= */}
       <div className="hidden md:block">
         <h2
-          className="pointer-events-none absolute left-6 top-24 z-20 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/45 md:left-12"
+          className="pointer-events-none absolute left-6 top-24 z-20 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/70 md:left-12"
         >
           Portfolio
         </h2>

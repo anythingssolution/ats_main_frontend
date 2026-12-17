@@ -113,7 +113,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
   if (!project) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-black px-6 text-white">
-        <p className="font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/45">404</p>
+        <p className="font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/70">404</p>
         <h1 className="mt-4 font-syne text-4xl font-semibold">Project not found</h1>
         <button
           type="button"
@@ -130,7 +130,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <header className="fixed left-0 right-0 top-0 z-50 px-5 py-3 md:px-10 md:py-3.5">
+      <header className="ats-subnav fixed left-0 right-0 top-0 z-50 px-5 py-3 md:px-10 md:py-3.5">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 lg:gap-7">
             <button
@@ -161,7 +161,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1400px] px-6 pb-24 pt-28 md:px-12 md:pb-32 md:pt-32">
+      <main className="project-detail mx-auto w-full max-w-[1400px] px-6 pb-24 pt-28 md:px-12 md:pb-32 md:pt-32">
         <p className="font-mono-custom text-[10px] uppercase tracking-[0.4em] text-brand">
           {project.eyebrow ?? `Work / ${project.year}`}
         </p>
@@ -173,26 +173,26 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
             </span>
           ) : null}
         </h1>
-        <p className="mt-6 max-w-[40rem] text-[16px] leading-relaxed text-white/55 md:text-[18px]">
+        <p className="mt-6 max-w-[40rem] text-[16px] leading-relaxed text-white/70 md:text-[18px]">
           {project.summary}
         </p>
 
         <dl className="mt-10 grid grid-cols-2 gap-6 border-y border-white/10 py-6 sm:grid-cols-4">
           <div>
-            <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35">Built by</dt>
+            <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70">Built by</dt>
             <dd className="mt-2 text-sm text-white/85">{project.client}</dd>
           </div>
           <div>
-            <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35">Year</dt>
+            <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70">Year</dt>
             <dd className="mt-2 text-sm text-white/85">{project.year}</dd>
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35">Scope</dt>
+            <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70">Scope</dt>
             <dd className="mt-2 text-sm text-white/85">{project.services.join(' · ')}</dd>
           </div>
           {project.liveUrl ? (
             <div>
-              <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35">Live product</dt>
+              <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70">Live product</dt>
               <dd className="mt-2 text-sm">
                 <a
                   href={project.liveUrl}
@@ -233,7 +233,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
           ) : null}
         </div>
         {project.slug === 'krishi-udhar' && project.liveUrl ? (
-          <p className="mt-4 font-mono-custom text-[10px] uppercase tracking-[0.22em] text-white/40">
+          <p className="mt-4 font-mono-custom text-[10px] uppercase tracking-[0.22em] text-white/70">
             Free during beta · future price not announced
           </p>
         ) : null}
@@ -262,7 +262,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
 
         {project.problem?.length ? (
           <section className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-            <h2 className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35 lg:col-span-3">
+            <h2 className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70 lg:col-span-3">
               The problem
             </h2>
             <div className="space-y-5 text-[15px] leading-relaxed text-white/60 lg:col-span-8">
@@ -275,7 +275,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
 
         {project.audienceFor?.length ? (
           <section className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-            <h2 className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35 lg:col-span-3">
+            <h2 className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70 lg:col-span-3">
               Who it is for
             </h2>
             <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:col-span-8">
@@ -302,7 +302,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
         ) : null}
 
         <section className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-          <h2 className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35 lg:col-span-3">
+          <h2 className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70 lg:col-span-3">
             About the work
           </h2>
           <div className="space-y-6 text-[15px] leading-relaxed text-white/60 lg:col-span-8">
@@ -314,14 +314,14 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
 
         {project.features?.length ? (
           <section className="mt-16">
-            <h2 className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35">
+            <h2 className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70">
               What ATS built
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden border border-white/10 bg-white/10 sm:grid-cols-2">
               {project.features.map((feature) => (
                 <article key={feature.title} className="bg-black p-6 md:p-8">
                   <h3 className="font-syne text-xl font-semibold tracking-tight text-white">{feature.title}</h3>
-                  <p className="mt-3 text-[14px] leading-relaxed text-white/55">{feature.why}</p>
+                  <p className="mt-3 text-[14px] leading-relaxed text-white/70">{feature.why}</p>
                 </article>
               ))}
             </div>
@@ -353,7 +353,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
 
         {project.approach?.length ? (
           <section className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-            <h2 className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35 lg:col-span-3">
+            <h2 className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70 lg:col-span-3">
               How ATS worked
             </h2>
             <ul className="space-y-4 text-[15px] leading-relaxed text-white/60 lg:col-span-8">
@@ -366,11 +366,11 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
 
         {project.stack?.length ? (
           <section className="mt-16">
-            <h2 className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35">Stack</h2>
+            <h2 className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70">Stack</h2>
             <dl className="mt-8 divide-y divide-white/10 border-y border-white/10">
               {project.stack.map((row) => (
                 <div key={row.layer} className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
-                  <dt className="font-mono-custom text-[11px] uppercase tracking-[0.2em] text-white/45 sm:col-span-3">
+                  <dt className="font-mono-custom text-[11px] uppercase tracking-[0.2em] text-white/70 sm:col-span-3">
                     {row.layer}
                   </dt>
                   <dd className="text-[15px] text-white/70 sm:col-span-9">{row.choice}</dd>
@@ -382,10 +382,10 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
 
         {project.notBuilt?.length ? (
           <section className="mt-16">
-            <h2 className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35">
+            <h2 className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70">
               Product choices — not in this beta
             </h2>
-            <ul className="mt-8 space-y-4 text-[15px] leading-relaxed text-white/55">
+            <ul className="mt-8 space-y-4 text-[15px] leading-relaxed text-white/70">
               {project.notBuilt.map((row) => (
                 <li key={row.item}>
                   <span className="text-white/85">{row.item}.</span> {row.why}
@@ -399,12 +399,12 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
           <button
             type="button"
             onClick={() => navigate('/#portfolio')}
-            className="inline-flex items-center gap-2 font-mono-custom text-xs uppercase tracking-[0.28em] text-white/55 hover:text-white"
+            className="inline-flex items-center gap-2 font-mono-custom text-xs uppercase tracking-[0.28em] text-white/70 hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             All work
           </button>
-          <div className="flex flex-wrap gap-3">
+          <div className="project-actions flex flex-wrap gap-3">
             {project.liveUrl ? (
               <a
                 href={project.liveUrl}
@@ -428,7 +428,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) =>
         </div>
 
         {project.credit ? (
-          <p className="mt-12 max-w-[48rem] text-[13px] leading-relaxed text-white/40">{project.credit}</p>
+          <p className="mt-12 max-w-[48rem] text-[13px] leading-relaxed text-white/70">{project.credit}</p>
         ) : null}
 
         {isCaseStudy ? (

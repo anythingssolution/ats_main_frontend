@@ -213,3 +213,22 @@ nav.ats-videos a { display:flex; gap:14px; align-items:center; padding:18px; col
 section.ats-compare h2 { font-size:clamp(1.4rem,2.4vw,2.1rem); line-height:1.2; font-weight:600; }
 section.ats-compare p { max-width:76ch; line-height:1.65; }
 .ats-compare button { cursor:pointer; }
+
+/* Keep Hindi lettering, actions and walkthroughs readable on narrow screens. */
+.ats-catalog :lang(hi):is(h1,h2,h3,summary,button,a,small) { letter-spacing:normal; line-height:1.5; }
+.cat-wrap :is(button,a) { max-width:100%; }
+.cat-wrap :is(.cat-nav,.cat-actions,.res-actions) a, .cat-nav a, .ats-catalog footer nav a {
+  min-height:44px; display:inline-flex; align-items:center;
+}
+.cat-nav a { justify-content:center; }
+.cat-wrap :is(.cat-hero,.cat-split,.cat-show,.cat-features,.cat-products,.cat-plans,.ats-buy-grid) > * { min-width:0; }
+.ats-catalog :is(.cat-row,.res-between) { flex-wrap:wrap; row-gap:.4rem; }
+@media(max-width:620px) {
+  .cat-nav { padding-block:8px; }
+  .cat-section { padding-block:2.25rem; }
+  .cat-actions { row-gap:.5rem; }
+  .ats-catalog .cat-nav .cat-btn { min-height:42px; }
+  .ats-catalog .res-sequence { grid-template-columns:1fr; gap:6px; }
+  .res-sequence > svg { justify-self:center; transform:rotate(90deg); }
+  .ats-catalog .res-sequence > div { padding:12px; font-size:1rem; }
+}

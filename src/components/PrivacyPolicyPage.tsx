@@ -102,7 +102,7 @@ export const PrivacyPolicyPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#070707] text-[#e0e0e0] selection:bg-brand selection:text-black">
       {/* Top Fixed Navigation Header */}
-      <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-black/80 px-5 py-3 backdrop-blur-md md:px-10 md:py-3.5">
+      <header className="ats-subnav fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-black/80 px-5 py-3 backdrop-blur-md md:px-10 md:py-3.5">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4">
           <div className="flex items-center gap-4 lg:gap-7">
             <button
@@ -143,7 +143,7 @@ export const PrivacyPolicyPage: React.FC = () => {
               Legal &amp; Trust
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono-custom text-[10px] uppercase tracking-[0.2em] text-white/60">
-              <Clock className="h-3 w-3 text-white/40" />
+              <Clock className="h-3 w-3 text-white/70" />
               Last updated: 19 November 2026
             </span>
           </div>
@@ -157,7 +157,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             information when You use the Service and tells You about Your privacy rights and how the law protects You.
           </p>
 
-          <p className="mt-4 max-w-[54rem] text-[14px] md:text-[15px] leading-relaxed text-white/50">
+          <p className="mt-4 max-w-[54rem] text-[14px] md:text-[15px] leading-relaxed text-white/70">
             We use Your Personal Data to provide and improve the Service. We collect, use, and disclose Your information as
             described in this Privacy Policy and, where required by applicable law, only where We have a valid legal basis
             to do so, including Your consent (where consent is required).
@@ -168,17 +168,17 @@ export const PrivacyPolicyPage: React.FC = () => {
             <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 backdrop-blur-sm">
               <p className="font-mono-custom text-[10px] uppercase tracking-[0.24em] text-brand">Entity</p>
               <p className="mt-1 font-syne text-sm font-semibold text-white">Any Things Solution (ATS)</p>
-              <p className="mt-0.5 text-xs text-white/50">HN 66 unique paradise, Bhatagaon, Raipur, CG</p>
+              <p className="mt-0.5 text-xs text-white/70">HN 66 unique paradise, Bhatagaon, Raipur, CG</p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 backdrop-blur-sm">
               <p className="font-mono-custom text-[10px] uppercase tracking-[0.24em] text-brand">Jurisdiction</p>
               <p className="mt-1 font-syne text-sm font-semibold text-white">Chhattisgarh, India</p>
-              <p className="mt-0.5 text-xs text-white/50">Compliant with applicable digital data laws</p>
+              <p className="mt-0.5 text-xs text-white/70">Compliant with applicable digital data laws</p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 backdrop-blur-sm">
               <p className="font-mono-custom text-[10px] uppercase tracking-[0.24em] text-brand">Direct Contact</p>
               <p className="mt-1 font-syne text-sm font-semibold text-white">anythingssolution@gmail.com</p>
-              <p className="mt-0.5 text-xs text-white/50">Privacy, data inquiries &amp; deletion requests</p>
+              <p className="mt-0.5 text-xs text-white/70">Privacy, data inquiries &amp; deletion requests</p>
             </div>
           </div>
         </div>
@@ -218,7 +218,7 @@ export const PrivacyPolicyPage: React.FC = () => {
               </nav>
 
               <div className="mt-6 border-t border-white/10 pt-4">
-                <p className="font-mono-custom text-[10px] uppercase tracking-[0.2em] text-white/40">
+                <p className="font-mono-custom text-[10px] uppercase tracking-[0.2em] text-white/70">
                   Have privacy questions?
                 </p>
                 <button
@@ -606,7 +606,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                     </table>
                   </div>
 
-                  <p className="text-xs leading-relaxed text-white/50">
+                  <p className="text-xs leading-relaxed text-white/70">
                     When retention periods expire, Personal Data is deleted from Our active systems, purged from backup
                     schedules, or converted into anonymised statistical records.
                   </p>
@@ -641,7 +641,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                       anythingssolution@gmail.com
                     </a>.
                   </p>
-                  <p className="text-xs text-white/50">
+                  <p className="text-xs text-white/70">
                     Please note, however, that We may need to retain certain information when We have a legal obligation or
                     lawful basis to do so.
                   </p>
@@ -872,7 +872,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                   </button>
                 </div>
 
-                <div className="mt-6 flex items-start gap-2.5 text-xs text-white/50">
+                <div className="mt-6 flex items-start gap-2.5 text-xs text-white/70">
                   <MapPin className="h-4 w-4 shrink-0 text-brand" />
                   <span>
                     Any Things Solution &mdash; HN 66 unique paradise, Bhatagaon, Raipur, Chhattisgarh, India
@@ -887,7 +887,7 @@ export const PrivacyPolicyPage: React.FC = () => {
       {/* Page Footer */}
       <footer className="border-t border-white/10 bg-black py-10">
         <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 px-6 sm:flex-row md:px-12">
-          <p className="font-mono-custom text-[10px] uppercase tracking-[0.22em] text-white/40">
+          <p className="font-mono-custom text-[10px] uppercase tracking-[0.22em] text-white/70">
             &copy; 2026 Any Things Solution / All rights reserved
           </p>
           <div className="flex items-center gap-4 font-mono-custom text-[10px] uppercase tracking-[0.22em] text-white/60">

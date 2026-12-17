@@ -114,7 +114,7 @@ export const OfferSections: React.FC = () => {
     <div ref={rootRef}>
       <section id="offer" className="relative z-10 bg-black text-white">
         <div className="mx-auto w-full max-w-[1400px] px-6 py-24 md:px-12 md:py-32">
-          <p data-reveal className="mb-4 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/45">
+          <p data-reveal className="mb-4 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/70">
             III — Offer
           </p>
           <div className="relative mb-12 md:mb-16">
@@ -131,10 +131,10 @@ export const OfferSections: React.FC = () => {
               One partner.
             </h2>
             <div data-reveal className="flex flex-col justify-end lg:col-span-5">
-              <p className="text-[15px] leading-relaxed text-white/55">
+              <p className="text-[15px] leading-relaxed text-white/70">
                 We start at the table, not in a deck. We look at your business from the surface — and go deeper if you want. Then we choose the technology that actually solves the problem and saves you time and money.
               </p>
-              <p className="mt-5 text-[15px] leading-relaxed text-white/55">
+              <p className="mt-5 text-[15px] leading-relaxed text-white/70">
                 Need a site, an app, a product, a system, or the whole machine? We build it. One team. Full path. Every kind of business problem, solved with tech.
               </p>
             </div>
@@ -146,7 +146,7 @@ export const OfferSections: React.FC = () => {
         <div className="mx-auto w-full max-w-[1400px] md:grid md:grid-cols-12">
           {/* Desktop — sticky step index */}
           <div className="hidden flex-col justify-center px-6 py-16 md:sticky md:top-0 md:col-span-5 md:flex md:h-screen md:px-12">
-            <p className="mb-4 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/45">
+            <p className="mb-4 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/70">
               IV — Method
             </p>
             <p className="font-syne text-[clamp(4.5rem,12vw,9rem)] font-semibold leading-none tracking-tight text-white/20">
@@ -158,7 +158,7 @@ export const OfferSections: React.FC = () => {
             <p className="mt-3 font-syne text-2xl font-semibold tracking-tight text-white">
               {STEPS[activeStep].title}
             </p>
-            <p className="mt-5 max-w-[22rem] text-[15px] leading-relaxed text-white/45">
+            <p className="mt-5 max-w-[22rem] text-[15px] leading-relaxed text-white/70">
               Startups buy a path, not a menu. Five steps. You can enter at any point — most start at the table.
             </p>
             <div className="mt-10 h-px w-full max-w-[16rem] bg-white/15">
@@ -171,13 +171,13 @@ export const OfferSections: React.FC = () => {
 
           {/* Mobile — compact intro only */}
           <div className="px-6 pb-6 pt-20 md:hidden">
-            <p className="mb-3 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/45">
+            <p className="mb-3 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/70">
               IV — Method
             </p>
             <p className="font-syne text-[clamp(2rem,8vw,2.8rem)] font-semibold leading-[0.95] tracking-tight">
               How we work
             </p>
-            <p className="mt-3 max-w-[22rem] text-sm leading-relaxed text-white/50">
+            <p className="mt-3 max-w-[22rem] text-sm leading-relaxed text-white/70">
               Five steps. Enter at any point — most start at the table.
             </p>
           </div>
@@ -292,7 +292,7 @@ export const CaseStudiesSection: React.FC = () => {
   return (
     <section ref={rootRef} id="stories" className="relative z-10 bg-[#F4F4F4] text-[#111111]">
       <div className="mx-auto w-full max-w-[1400px] px-6 py-24 md:px-12 md:py-32">
-        <p data-reveal className="mb-4 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-[#111111]/45">
+        <p data-reveal className="mb-4 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-[#111111]/70">
           VII — Stories
         </p>
         <div className="relative mb-10">
@@ -305,7 +305,7 @@ export const CaseStudiesSection: React.FC = () => {
           >
             Stories, not just cards.
           </h2>
-          <p data-reveal className="max-w-[22rem] text-[15px] leading-relaxed text-[#111111]/50 md:text-right">
+          <p data-reveal className="max-w-[22rem] text-[15px] leading-relaxed text-[#111111]/70 md:text-right">
             The gallery above is the teaser. This is the path: problem, what we did, what it unlocked.
           </p>
         </div>
@@ -340,7 +340,7 @@ export const CaseStudiesSection: React.FC = () => {
                 </div>
               </div>
               <div className={`lg:col-span-5 ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
-                <p className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-[#111111]/40">
+                <p className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-[#111111]/70">
                   ({item.n}) {item.tag}
                 </p>
                 <h3 className="mt-4 font-syne text-[clamp(1.8rem,4vw,3rem)] font-semibold tracking-tight">
@@ -348,25 +348,25 @@ export const CaseStudiesSection: React.FC = () => {
                 </h3>
                 <dl className="mt-8 space-y-5">
                   <div>
-                    <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-[#111111]/40">
+                    <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-[#111111]/70">
                       Problem
                     </dt>
                     <dd className="mt-2 text-[15px] leading-relaxed text-[#111111]/65">{item.problem}</dd>
                   </div>
                   <div>
-                    <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-[#111111]/40">
+                    <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-[#111111]/70">
                       What we did
                     </dt>
                     <dd className="mt-2 text-[15px] leading-relaxed text-[#111111]/65">{item.did}</dd>
                   </div>
                   <div>
-                    <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-[#111111]/40">
+                    <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-[#111111]/70">
                       Result
                     </dt>
                     <dd className="mt-2 text-[15px] leading-relaxed text-[#111111]/65">{item.result}</dd>
                   </div>
                 </dl>
-                <p className="mt-8 inline-flex items-center gap-2 font-mono-custom text-[10px] uppercase tracking-[0.28em] text-[#111111]/40">
+                <p className="mt-8 inline-flex items-center gap-2 font-mono-custom text-[10px] uppercase tracking-[0.28em] text-[#111111]/70">
                   {item.href ? 'Read the case' : `Case ${item.n}`}
                   <ArrowUpRight className="h-3 w-3" />
                 </p>

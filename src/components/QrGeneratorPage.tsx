@@ -63,7 +63,7 @@ export const QrGeneratorPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white">
-      <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-black/80 px-5 py-3 backdrop-blur-md md:px-10 md:py-3.5">
+      <header className="ats-subnav fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-black/80 px-5 py-3 backdrop-blur-md md:px-10 md:py-3.5">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4">
           <div className="flex items-center gap-4 lg:gap-7">
             <button
@@ -83,7 +83,7 @@ export const QrGeneratorPage: React.FC = () => {
               Home
             </button>
           </div>
-          <p className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/45">
+          <p className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70">
             Tools / QR
           </p>
         </div>
@@ -96,7 +96,7 @@ export const QrGeneratorPage: React.FC = () => {
         <h1 className="mt-4 max-w-[18ch] font-syne text-[clamp(2.4rem,6vw,4.5rem)] font-semibold uppercase leading-[0.92] tracking-tight">
           ATS brand QR
         </h1>
-        <p className="mt-6 max-w-[36rem] text-[15px] leading-relaxed text-white/55 md:text-[16px]">
+        <p className="mt-6 max-w-[36rem] text-[15px] leading-relaxed text-white/70 md:text-[16px]">
           Encodes the tracking URL <span className="text-white/85">{QR_TRACKING_URL}</span>, which
           redirects to the live site. Reprint once — change the destination later without a new code.
         </p>
@@ -118,7 +118,7 @@ export const QrGeneratorPage: React.FC = () => {
                 )}
               </div>
             </div>
-            <p className="mt-4 font-mono-custom text-[10px] uppercase tracking-[0.22em] text-white/40">
+            <p className="mt-4 font-mono-custom text-[10px] uppercase tracking-[0.22em] text-white/70">
               Quiet zone · error correction {withLogo ? 'H' : 'Q'} · square modules
             </p>
           </section>
@@ -127,25 +127,25 @@ export const QrGeneratorPage: React.FC = () => {
           <section className="lg:col-span-7">
             <dl className="grid grid-cols-1 gap-6 border-y border-white/10 py-6 sm:grid-cols-2">
               <div>
-                <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35">
+                <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70">
                   Encoded URL
                 </dt>
                 <dd className="mt-2 break-all text-sm text-white/85">{QR_TRACKING_URL}</dd>
               </div>
               <div>
-                <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35">
+                <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70">
                   Redirects to
                 </dt>
                 <dd className="mt-2 break-all text-sm text-white/85">{QR_DESTINATION_URL}</dd>
               </div>
               <div>
-                <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35">
+                <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70">
                   Company
                 </dt>
                 <dd className="mt-2 text-sm text-white/85">{QR_BRAND.company}</dd>
               </div>
               <div>
-                <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35">
+                <dt className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70">
                   Contrast
                 </dt>
                 <dd className="mt-2 text-sm text-white/85">Black modules · white ground</dd>
@@ -161,7 +161,7 @@ export const QrGeneratorPage: React.FC = () => {
               />
               <span>
                 <span className="block text-sm text-white/90">Center logo mark</span>
-                <span className="mt-1 block text-[13px] leading-relaxed text-white/45">
+                <span className="mt-1 block text-[13px] leading-relaxed text-white/70">
                   Small ATS mark on a white pad (~16% of the code). Uses error correction H so
                   scanners still read through the logo.
                 </span>
@@ -189,7 +189,7 @@ export const QrGeneratorPage: React.FC = () => {
             </div>
 
             <div className="mt-10">
-              <p className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35">
+              <p className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70">
                 Download
               </p>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -220,7 +220,7 @@ export const QrGeneratorPage: React.FC = () => {
               </p>
             )}
 
-            <ul className="mt-12 space-y-3 border-t border-white/10 pt-8 text-[13px] leading-relaxed text-white/45">
+            <ul className="mt-12 space-y-3 border-t border-white/10 pt-8 text-[13px] leading-relaxed text-white/70">
               <li>Do not stretch, round, or recolor modules after export.</li>
               <li>Keep a clear quiet zone around the code on print layouts.</li>
               <li>

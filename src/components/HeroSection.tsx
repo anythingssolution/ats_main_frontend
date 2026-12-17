@@ -1,18 +1,38 @@
 import React, { useState, useLayoutEffect, useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ArrowRight, ArrowUpRight, Globe, Smartphone, BarChart3, Palette, Presentation, Bot, Facebook, Instagram, Github, Linkedin, Twitter } from 'lucide-react';
+import { Menu, X, ArrowDown, ArrowRight, ArrowUpRight, Globe, Smartphone, BarChart3, Palette, Presentation, Bot, Facebook, Instagram, Github, Linkedin, Twitter } from 'lucide-react';
 import { GridTransitionSection } from './GridTransitionSection';
 import { FloatingImagesBackground } from './FloatingImagesBackground';
 import { TiltPortfolioSection } from './TiltPortfolioSection';
 import { CaseStudiesSection, OfferSections } from './OfferSections';
 import { ClientSatisfactionSection } from './ClientSatisfactionSection';
+import { ServiceFlow } from './ServiceFlow';
 import { ContactModal } from './ContactModal';
 import { navigate } from '../lib/navigate';
 
 gsap.registerPlugin(ScrollTrigger);
 
 
+
+const sections = [
+  { label: 'Services', id: 'services' },
+  { label: 'Work', id: 'method' },
+  { label: 'About', id: 'about' },
+  { label: 'Portfolio', id: 'portfolio' },
+  { label: 'Clients', id: 'clients' },
+  { label: 'Stories', id: 'stories' },
+];
+
+// Pinned panels use the timeline position. Other sections reserve header space in CSS.
+function scrollHome(id: string, smooth = false) {
+  if (!id) return;
+  const target = id === 'work' ? 'method' : id;
+  const trigger = ScrollTrigger.getById(target === 'portfolio' ? 'portfolio-trigger' : target);
+  const behavior = smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
+  if (trigger) window.scrollTo({ top: trigger.start, behavior });
+  else document.getElementById(target)?.scrollIntoView({ behavior, block: 'start' });
+}
 
 interface HeroSectionProps {
   onReplayLoader: () => void;
@@ -32,56 +52,40 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
   const [initialEmail, setInitialEmail] = useState('');
   const [contactOpen, setContactOpen] = useState(false);
 
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const dismiss = (event: Event) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [menuOpen]);
+
   const scrollToSection = (id: string) => {
-    try {
-      window.history.pushState(null, '', `#${id}`);
-    } catch {}
-
-    const targetId = id === 'work' ? 'method' : id;
-    const triggerId = targetId === 'portfolio' ? 'portfolio-trigger' : targetId;
-    const st = ScrollTrigger.getById(triggerId);
-    if (st) {
-      window.scrollTo({ top: st.start, behavior: 'smooth' });
-      return;
-    }
-
-    const el = document.getElementById(targetId);
-    if (el) {
-      const spacer = el.closest('.pin-spacer') as HTMLElement | null;
-      const navOffset = targetId === 'clients' || targetId === 'stories' ? 70 : 0;
-      const top = spacer
-        ? spacer.getBoundingClientRect().top + window.scrollY - navOffset
-        : el.getBoundingClientRect().top + window.scrollY - navOffset;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    }
+    setMenuOpen(false);
+    window.history.pushState(null, '', '#' + id);
+    scrollHome(id, true);
   };
 
   useEffect(() => {
     if (isLoading) return;
 
-    const performScroll = (smooth = false) => {
-      const id = window.location.hash.replace('#', '');
-      if (!id) return;
-
-      const targetId = id === 'work' ? 'method' : id;
-      const triggerId = targetId === 'portfolio' ? 'portfolio-trigger' : targetId;
-      const st = ScrollTrigger.getById(triggerId);
-      if (st) {
-        window.scrollTo({ top: st.start, behavior: smooth ? 'smooth' : 'auto' });
-        return;
-      }
-
-      const el = document.getElementById(targetId);
-      if (el) {
-        const spacer = el.closest('.pin-spacer') as HTMLElement | null;
-        const navOffset = targetId === 'clients' || targetId === 'stories' ? 70 : 0;
-        const top = spacer
-          ? spacer.getBoundingClientRect().top + window.scrollY - navOffset
-          : el.getBoundingClientRect().top + window.scrollY - navOffset;
-        window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
-      }
-    };
-
+    const performScroll = (smooth = false) => scrollHome(window.location.hash.slice(1), smooth);
     performScroll(false);
     const t1 = window.setTimeout(() => performScroll(false), 80);
     const t2 = window.setTimeout(() => performScroll(false), 240);
@@ -101,7 +105,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
     };
   }, [isLoading]);
 
-  // Transparent nav — flip link/CTA colors from the section under the bar
+  // Fixed nav — flip link/CTA colors from the section under the bar
   useEffect(() => {
     if (isLoading) return;
 
@@ -197,17 +201,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
   // preloader finishes or they snap/shrink as GSAP restores opacity-0.
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.hero-letter',
-        { x: '-100vw', opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 1.4,
-          ease: 'power4.out',
-          stagger: 0.12,
-        }
-      );
+      if (window.location.hash) {
+        gsap.set('.hero-letter', { opacity: 1, x: 0 });
+      } else {
+        gsap.fromTo('.hero-letter', { x: '-100vw', opacity: 0 }, {
+          x: 0, opacity: 1, duration: 1.4, ease: 'power4.out', stagger: 0.12,
+        });
+      }
       gsap.set('.secondary-ui', { opacity: 0, y: 20 });
     }, containerRef);
 
@@ -245,9 +245,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
     const setupDock = () => {
       if (cancelled) return;
       const targetHash = window.location.hash.replace('#', '');
-      if (!targetHash) {
-        window.scrollTo(0, 0);
-      }
 
       const hero = heroRef.current;
       const header = headerRef.current;
@@ -281,7 +278,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
           gsap.set(lettersRow, { x: 0, y: 0, scale: 1, transformOrigin: '50% 50%' });
 
           const rowRect = lettersRow.getBoundingClientRect();
-          const headerRect = header.getBoundingClientRect();
           const targetRect = logoTarget.getBoundingClientRect();
           const isMobile = window.innerWidth < 768;
           const targetHeight = isMobile ? 18 : 26;
@@ -303,7 +299,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
           });
 
           dock.x = targetRect.left + targetRect.width / 2 - (rowRect.left + rowRect.width / 2);
-          dock.y = headerRect.top + headerRect.height / 2 - (rowRect.top + rowRect.height / 2);
+          dock.y = targetRect.top + targetRect.height / 2 - (rowRect.top + rowRect.height / 2);
           dock.scale = scale;
           measuring = false;
         };
@@ -316,7 +312,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
             start: 'top top',
             // Extra scroll room so the next section can rise in while ATS docks in the nav
             end: '+=120%',
-            scrub: 0.65,
+            scrub: true,
             pin: true,
             // Let the next section scroll UP over the hero (no empty white gap)
             pinSpacing: false,
@@ -380,18 +376,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
             },
             0.12
           )
-          .to([header, lettersWrapper], { '--hero-wash': 0, ease: 'none' }, 0)
-          .to(
-            header,
-            {
-              backgroundColor: 'transparent',
-              backdropFilter: 'none',
-              borderBottomColor: 'transparent',
-              borderBottomWidth: 0,
-              ease: 'none',
-            },
-            0
-          )
+          .to(lettersWrapper, { '--hero-wash': 0, ease: 'none' }, 0)
           .to(
             '.header-center-text',
             {
@@ -403,9 +388,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
           // Fade hero quote / CTA at the same pace as the "ny/hings/olution" collapse
           // so it reads as one synced motion instead of vanishing early.
           .to(
-            '.hero-secondary-ui',
+            '.hero-secondary-ui, h1.hero-halo',
             {
-              opacity: 0,
+              autoAlpha: 0,
               y: -24,
               duration: 0.65,
               ease: 'power2.inOut',
@@ -417,10 +402,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
       if (targetHash) {
         requestAnimationFrame(() => {
           ScrollTrigger.refresh();
-          const target = document.getElementById(targetHash);
-          if (target) {
-            target.scrollIntoView({ behavior: 'auto', block: 'start' });
-          }
+          if (window.location.hash.slice(1) === targetHash) scrollHome(targetHash);
         });
       }
     };
@@ -506,19 +488,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
   return (
     <div ref={containerRef} className="relative w-full bg-white text-[#111111] select-none font-sans">
 
-      {/* FIXED HEADER — always transparent, colors follow section */}
+      {/* FIXED HEADER — keep text separate from moving sections */}
       <header
         ref={headerRef}
         data-tone={navOnDark ? 'dark' : 'light'}
-        className="hero-nav fixed top-0 left-0 right-0 z-50 px-5 py-3 md:px-10 md:py-3.5 max-md:pt-6"
-        style={{ backgroundColor: 'transparent', borderBottom: 'none', backdropFilter: 'none' }}
+        className="hero-nav fixed top-0 left-0 right-0 z-50 px-4 py-3 md:px-8 md:py-3.5"
       >
         <div className="relative z-10 flex items-center justify-between gap-4">
           {/* Left: Logo + nav links */}
           <div className="secondary-ui z-10 flex min-w-0 items-center gap-4 xl:gap-7">
             <button
               type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              onClick={() => { setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               className="shrink-0 cursor-pointer"
               aria-label="Any Things Solution home"
             >
@@ -529,14 +510,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
               />
             </button>
             <nav className="hidden min-w-0 items-center gap-2.5 lg:flex xl:gap-5 min-[1440px]:gap-7">
-              {[
-                { label: 'Services', id: 'services' },
-                { label: 'Work', id: 'method' },
-                { label: 'About', id: 'about' },
-                { label: 'Portfolio', id: 'portfolio' },
-                { label: 'Clients', id: 'clients' },
-                { label: 'Stories', id: 'stories' },
-              ].map((item) => (
+              {sections.map((item) => (
                 <button
                   key={item.label}
                   onClick={() => scrollToSection(item.id)}
@@ -553,7 +527,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
           </div>
 
           {/* Center: tagline + dock target for the ATS letters */}
-          <div className="pointer-events-none absolute left-1/2 top-1/2 flex h-10 w-[7.5rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center xl:w-[16rem]">
+          <div className="ats-dock pointer-events-none absolute left-1/2 top-1/2 flex h-10 w-[7.5rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center xl:w-[16rem]">
             <div
               className={`header-center-text hidden text-center font-mono-custom text-[10px] font-bold uppercase leading-tight tracking-[0.18em] transition-colors duration-300 2xl:block ${
                 navOnDark ? 'text-white' : 'text-neutral-900'
@@ -569,7 +543,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
           </div>
 
           {/* Products stays available on mobile alongside the existing hero contact action */}
-          <div className="secondary-ui z-10 ml-auto flex shrink-0 items-center gap-5">
+          <div className="secondary-ui z-10 ml-auto flex shrink-0 items-center gap-2 sm:gap-5">
             <a href="/products" className={`font-mono-custom text-[11px] font-medium uppercase tracking-[0.16em] hover:underline ${navOnDark ? 'text-white' : 'text-black'}`}>Products</a>
             <button
               onClick={() => setContactOpen(true)}
@@ -582,8 +556,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
               <span>CONTACT US</span>
               <ArrowUpRight className={`w-3.5 h-3.5 ${navOnDark ? 'text-black' : 'text-white'}`} />
             </button>
+            <button ref={menuButton} type="button" aria-controls="section-menu" aria-expanded={menuOpen}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}
+              className="grid size-11 place-items-center lg:hidden">
+              {menuOpen ? <X /> : <Menu />}
+            </button>
           </div>
         </div>
+        <nav id="section-menu" aria-label="Page sections" hidden={!menuOpen} className="lg:hidden">
+          {sections.map(item => <button key={item.id} onClick={() => scrollToSection(item.id)}>{item.label}</button>)}
+          <button onClick={() => { menuButton.current?.focus(); setMenuOpen(false); setContactOpen(true); }}>Contact us ↗</button>
+        </nav>
       </header>
 
       {/* ============================================================ */}
@@ -595,7 +578,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
           navOnDark ? 'text-white' : 'text-black hero-halo'
         }`}
       >
-        <div className="flex w-full items-baseline justify-between gap-[2.5vw] px-4 sm:px-6 md:px-10">
+        <div className="ats-wordmark flex w-full items-baseline justify-between gap-[2.5vw] px-4 sm:px-6 md:px-10">
           {/* "Any" */}
           <span className="hero-letter opacity-0 inline-flex items-baseline leading-none text-current select-none">
             <span className="hero-capital font-syne font-bold text-[clamp(3rem,19vw,22rem)] leading-none">
@@ -643,7 +626,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
           }}
         />
 
-        {/* Attract copy — H1 stays out of the fade layer so crawlers always see it */}
+        {/* Keep the heading in the document while the wordmark docks. */}
         <h1 className="hero-halo pointer-events-none absolute left-0 right-0 top-24 z-[65] mx-auto max-w-[820px] px-6 text-center font-syne text-lg font-medium leading-[1.25] text-neutral-900 sm:text-xl md:top-28 md:px-12 md:text-2xl">
           Any Things Solution — a tech agency that solves business problems with technology
         </h1>
@@ -651,13 +634,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
           <button
             title="Scroll to explore"
             onClick={() => scrollToSection('services')}
-            className="pointer-events-auto absolute bottom-6 right-6 md:bottom-8 md:right-12 z-10 flex items-center justify-center w-10 h-10 rounded-lg bg-white/90 hover:bg-white border border-neutral-200 text-neutral-800 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
+            className="hero-explore pointer-events-auto absolute bottom-6 right-6 md:bottom-8 md:right-12 z-10 flex items-center justify-center w-10 h-10 rounded-lg bg-white/90 hover:bg-white border border-neutral-200 text-neutral-800 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
           >
             <ArrowDown className="w-4 h-4" />
           </button>
 
           {/* CTA — bottom center */}
-          <div className="absolute bottom-10 left-0 right-0 md:bottom-14 flex justify-center">
+          <div className="hero-contact absolute bottom-10 left-0 right-0 md:bottom-14 flex justify-center">
             <button
               onClick={() => setContactOpen(true)}
               className="pointer-events-auto inline-flex items-center gap-2.5 bg-black hover:bg-neutral-800 text-white text-xs font-mono-custom uppercase font-bold tracking-widest px-8 py-3.5 rounded-full transition-all duration-200 hover:scale-105 active:scale-95 shadow-[0_8px_24px_rgba(0,0,0,0.25)] cursor-pointer"
@@ -677,7 +660,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
       <section ref={servicesRef} id="services" className="relative z-10 bg-black text-white px-6 py-16 md:px-12 md:py-24">
         <div className="relative mx-auto w-full max-w-[1400px]">
           <div className="mb-10 md:mb-14">
-            <p data-reveal className="mb-3 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/45">
+            <p data-reveal className="mb-3 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/70">
               II — Services
             </p>
             <div className="relative mb-8 md:mb-10">
@@ -694,7 +677,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
               </h2>
               <p
                 data-reveal
-                className="max-w-[28rem] font-sans text-sm md:text-[15px] leading-relaxed text-white/55 lg:col-span-4 lg:mb-2 lg:text-right"
+                className="max-w-[28rem] font-sans text-sm md:text-[15px] leading-relaxed text-white/70 lg:col-span-4 lg:mb-2 lg:text-right"
               >
                 Custom software, mobile apps, and intelligent systems built to solve real business problems — engineered to scale from day one.
               </p>
@@ -751,24 +734,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                 <article
                   key={service.title}
                   data-service-card
-                  className="group relative overflow-hidden border border-white/10 bg-white/[0.04] p-7 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.08] md:p-8"
+                  className="group relative flex flex-col border border-white/20 bg-[#101313] p-6 transition-colors hover:border-brand focus-within:border-brand md:p-7"
                 >
                   <span className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-brand transition-transform duration-500 group-hover:scale-y-100" />
-                  <div className="mb-8 flex items-start justify-between">
+                  <div className="mb-5 flex items-center justify-between">
                     <div className="flex h-11 w-11 items-center justify-center border border-white/15 bg-white/5 text-white transition-colors duration-300 group-hover:border-brand group-hover:bg-brand">
-                      <Icon className="h-4 w-4" />
+                      <Icon className="size-5 group-hover:text-black" />
                     </div>
-                    <span className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/35">
+                    <span className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/70">
                       ({String(i + 1).padStart(2, '0')}) {service.tag}
                     </span>
                   </div>
                   <h3 className="font-syne text-xl font-semibold tracking-tight text-white md:text-2xl">
                     {service.title}
                   </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-white/50">
+                  <p className="mt-4 mb-5 text-sm leading-relaxed text-white/70">
                     {service.desc}
                   </p>
-                  <div className="mt-8 flex items-center gap-2 font-mono-custom text-[10px] uppercase tracking-[0.28em] text-white/40 transition-colors group-hover:text-white">
+                  <ServiceFlow slug={service.slug} />
+                  <div className="flex items-center gap-2 pt-6 font-mono-custom text-xs uppercase tracking-[0.14em] text-[#89d8dc] group-hover:text-white">
                     <a href={`/${service.slug}`} aria-label={`Learn more about ${service.title}`} className="after:absolute after:inset-0">Learn more</a>
                     <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                   </div>
@@ -805,7 +789,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
             </div>
 
             <div className="relative">
-              <p data-reveal className="mb-3 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-[#111111]/45">
+              <p data-reveal className="mb-3 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-[#111111]/70">
                 I — Concept
               </p>
               <div data-rule-line className="h-px w-full bg-[#111111]/20" />
@@ -856,7 +840,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                 <span className="block font-syne text-[clamp(2.2rem,5vw,4rem)] font-semibold leading-none tracking-tight text-[#111111]">
                   {item.stat}
                 </span>
-                <p className="mt-4 font-mono-custom text-[10px] uppercase tracking-[0.28em] text-[#111111]/45">
+                <p className="mt-4 font-mono-custom text-[10px] uppercase tracking-[0.28em] text-[#111111]/70">
                   {item.label}
                 </p>
               </div>
@@ -1006,10 +990,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
         </div>
 
         <div className="relative mx-auto flex w-full max-w-[1400px] flex-col gap-6 px-6 pb-10 md:flex-row md:items-end md:justify-between md:px-12 md:pb-12">
-          <p className="font-mono-custom text-[10px] uppercase tracking-[0.22em] text-white/40">
+          <p className="font-mono-custom text-[10px] uppercase tracking-[0.22em] text-white/70">
             © 2026 Any Things Solution / All rights reserved
           </p>
-          <div className="flex flex-nowrap items-center gap-4 font-mono-custom text-[10px] uppercase tracking-[0.22em] text-white/40 md:text-center">
+          <div className="flex flex-nowrap items-center gap-4 font-mono-custom text-[10px] uppercase tracking-[0.22em] text-white/70 md:text-center">
             <a
               href="/privacy-policy"
               onClick={(event) => {
@@ -1023,7 +1007,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
             </a>
             <span className="underline decoration-white/30 underline-offset-4">Terms of use</span>
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-2">
             {[
               {
                 name: 'Facebook',
@@ -1057,7 +1041,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={name}
-                className="group relative text-brand transition-colors hover:text-white"
+                className="group relative grid size-10 place-items-center text-brand transition-colors hover:text-white"
               >
                 <Icon className="h-5 w-5 md:h-6 md:w-6" strokeWidth={1.75} />
                 <span className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 whitespace-nowrap rounded-sm bg-white px-2 py-1 font-mono-custom text-[9px] uppercase tracking-[0.18em] text-black opacity-0 transition-opacity duration-150 group-hover:opacity-100">
@@ -1066,7 +1050,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
               </a>
             ))}
           </div>
-          <p className="font-mono-custom text-[10px] uppercase tracking-[0.22em] text-white/40 md:text-right">
+          <p className="font-mono-custom text-[10px] uppercase tracking-[0.22em] text-white/70 md:text-right">
             India · Working worldwide
           </p>
         </div>

@@ -77,7 +77,7 @@ export const ClientSatisfactionSection: React.FC = () => {
         {/* Section Header */}
         <div className="mb-8 md:mb-10">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <p className="font-mono-custom text-[10px] uppercase tracking-[0.4em] text-[#111111]/45">
+            <p className="font-mono-custom text-[10px] uppercase tracking-[0.4em] text-[#111111]/70">
               VI — Client Satisfaction
             </p>
             <div className="flex items-center gap-2.5">
@@ -86,7 +86,7 @@ export const ClientSatisfactionSection: React.FC = () => {
                   <Star key={i} className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
                 ))}
               </span>
-              <span className="font-mono-custom text-[11px] uppercase tracking-[0.2em] text-[#111111]/55">
+              <span className="font-mono-custom text-[11px] uppercase tracking-[0.2em] text-[#111111]/70">
                 4.9 / 5.0 (50+ Deployments)
               </span>
             </div>
@@ -125,7 +125,7 @@ export const ClientSatisfactionSection: React.FC = () => {
               </span>
             </div>
             <div className="flex items-center gap-4">
-              <span className="font-mono-custom text-[10px] uppercase tracking-[0.24em] text-[#111111]/45">
+              <span className="font-mono-custom text-[10px] uppercase tracking-[0.24em] text-[#111111]/70">
                 Healthcare ERP
               </span>
               <div className="flex text-amber-500">
@@ -254,7 +254,7 @@ export const ClientSatisfactionSection: React.FC = () => {
                             <p className="font-syne text-[13px] font-semibold tracking-tight text-white whitespace-nowrap">
                               {person.name}
                             </p>
-                            <p className="font-mono-custom text-[9px] uppercase tracking-[0.2em] text-white/50 whitespace-nowrap">
+                            <p className="font-mono-custom text-[9px] uppercase tracking-[0.2em] text-white/70 whitespace-nowrap">
                               {person.role}
                             </p>
                           </div>
@@ -285,7 +285,7 @@ export const ClientSatisfactionSection: React.FC = () => {
                   <h3 className="font-syne text-xl font-semibold tracking-tight text-[#111111]">
                     Dr. Trivedi’s Homeopathy Clinic
                   </h3>
-                  <p className="mt-1 font-mono-custom text-[11px] uppercase tracking-[0.2em] text-[#111111]/50">
+                  <p className="mt-1 font-mono-custom text-[11px] uppercase tracking-[0.2em] text-[#111111]/70">
                     Clinic Management ERP & Live TV Queue System
                   </p>
                 </div>
@@ -301,18 +301,18 @@ export const ClientSatisfactionSection: React.FC = () => {
               </div>
 
               {/* Bottom Metric Pills */}
-              <div className="grid grid-cols-3 gap-3 border-t border-[#111111]/10 pt-4 text-left">
+              <div className="client-stats grid grid-cols-3 gap-3 border-t border-[#111111]/10 pt-4 text-left">
                 <div>
                   <p className="font-syne text-xl sm:text-2xl font-bold tracking-tight text-[#111111]">&lt;100ms</p>
-                  <p className="mt-1 font-mono-custom text-[9px] uppercase tracking-wider text-[#111111]/45">WebSocket Live Queue</p>
+                  <p className="mt-1 font-mono-custom text-[9px] uppercase tracking-wider text-[#111111]/70">WebSocket Live Queue</p>
                 </div>
                 <div className="border-l border-[#111111]/10 pl-3">
                   <p className="font-syne text-xl sm:text-2xl font-bold tracking-tight text-[#111111]">4 Portals</p>
-                  <p className="mt-1 font-mono-custom text-[9px] uppercase tracking-wider text-[#111111]/45">Doc / Rec / Med / Patient</p>
+                  <p className="mt-1 font-mono-custom text-[9px] uppercase tracking-wider text-[#111111]/70">Doc / Rec / Med / Patient</p>
                 </div>
                 <div className="border-l border-[#111111]/10 pl-3">
                   <p className="font-syne text-xl sm:text-2xl font-bold tracking-tight text-[#111111]">100%</p>
-                  <p className="mt-1 font-mono-custom text-[9px] uppercase tracking-wider text-[#111111]/45">Zero Bottlenecks</p>
+                  <p className="mt-1 font-mono-custom text-[9px] uppercase tracking-wider text-[#111111]/70">Zero Bottlenecks</p>
                 </div>
               </div>
 
@@ -325,7 +325,7 @@ export const ClientSatisfactionSection: React.FC = () => {
         {/* ============================================================ */}
         <div className="mt-14 md:mt-20 border-t border-[#111111]/10 pt-12 md:pt-16">
           <div className="mb-8 md:mb-10">
-            <p className="font-mono-custom text-[10px] uppercase tracking-[0.4em] text-[#111111]/45">
+            <p className="font-mono-custom text-[10px] uppercase tracking-[0.4em] text-[#111111]/70">
               Clients in Scope
             </p>
             <div className="relative my-4">
@@ -335,7 +335,7 @@ export const ClientSatisfactionSection: React.FC = () => {
               <h3 className="max-w-[18ch] font-syne text-[clamp(2rem,4.5vw,3.6rem)] font-semibold leading-[0.95] tracking-tight text-[#111111]">
                 If you run a business, you&apos;re in scope.
               </h3>
-              <p className="max-w-[20rem] text-[14px] leading-relaxed text-[#111111]/55 md:text-right">
+              <p className="max-w-[20rem] text-[14px] leading-relaxed text-[#111111]/70 md:text-right">
                 We help founders, local businesses, and growing teams replace patchwork tools with high-impact software.
               </p>
             </div>
@@ -354,12 +354,12 @@ export const ClientSatisfactionSection: React.FC = () => {
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#111111]/15 bg-white text-[#111111] transition-colors duration-300 group-hover:border-[#111111] group-hover:bg-[#111111] group-hover:text-white">
                       <Icon className="h-4 w-4" />
                     </div>
-                    <span className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-[#111111]/35">
+                    <span className="font-mono-custom text-[10px] uppercase tracking-[0.28em] text-[#111111]/70">
                       [{item.n}]
                     </span>
                   </div>
                   <h4 className="font-syne text-2xl font-semibold tracking-tight text-[#111111]">{item.title}</h4>
-                  <p className="mt-4 text-sm leading-relaxed text-[#111111]/55">{item.line}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-[#111111]/70">{item.line}</p>
                 </article>
               );
             })}
