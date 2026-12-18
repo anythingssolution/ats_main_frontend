@@ -6,28 +6,36 @@ Any Things Solution is not a marketing shop. Bring the problem. We pick the tech
 
 ## Products built by ATS
 
-### Krishi Udhar (कृषि उधार)
+- [ATS products](https://anythingssolution.com/products): Compare the two ready-to-use products.
+- [Clinic management software](https://anythingssolution.com/clinic-management-software): Explore the OPD queue, consultations, prescriptions, dispensing and Basic and Pro pricing.
+- [Krishi Udhar (कृषि उधार)](https://anythingssolution.com/krishi-udhar): See Hindi billing, inventory and farmer credit workflows.
+
+## Krishi Udhar (कृषि उधार)
 
 Krishi Udhar is billing and farmer-credit (udhari) software for small fertiliser, seed and agri-input shops in India. Anythingssolution (ATS) designed, built and operates it.
 
-- Live product: https://krishiudhar.com
-- ATS case study: https://anythingssolution.com/work/krishi-udhar
-- YouTube: https://www.youtube.com/@krishiudhar
-- Product help: krishiudhar@gmail.com
+- [Live product](https://krishiudhar.com/)
+- [ATS case study](https://anythingssolution.com/work/krishi-udhar)
+- [YouTube tutorials](https://www.youtube.com/@krishiudhar)
+
+Product help is available at krishiudhar@gmail.com.
 
 Shopkeepers print Hindi bills, keep each farmer’s khata, track stock (batch / expiry), dealer purchases and goods returns, and send a manual WhatsApp due reminder. Currently free during beta; future pricing is not announced. It is shop accounting — not GST filing, not automatic messaging, not a loan product.
 
+## Guides and tools
+
+- [Guides](https://anythingssolution.com/guides): Find step-by-step business software guides.
+- [Free tools](https://anythingssolution.com/tools): Try business calculators and clinic workflows.
+
 ## Services
 
-- Custom software and digital products
-- Web design and development
-- Mobile app development (iOS and Android)
-- AI solutions and automation
-- Branding and UI/UX
-- Growth systems (SEO, analytics, campaigns on the same stack)
+- [Custom software and digital products](https://anythingssolution.com/software-development-raipur)
+- [Web design and development](https://anythingssolution.com/website-development-raipur)
+- [Mobile app development for iOS and Android](https://anythingssolution.com/app-development-raipur)
+- [AI solutions and automation](https://anythingssolution.com/business-automation)
+- [Branding and UI/UX](https://anythingssolution.com/ui-ux-design)
+- [Growth systems](https://anythingssolution.com/seo-raipur): SEO, analytics and campaigns.
 
 ## Contact
 
-- Website: https://anythingssolution.com/
-- Email: anythingssolution@gmail.com
-- Location: India (working worldwide)
+- [Any Things Solution](https://anythingssolution.com/): Based in India, working worldwide. Email anythingssolution@gmail.com.

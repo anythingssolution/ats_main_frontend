@@ -32,6 +32,18 @@
 		file_server
 	}
 
+	handle /skills/ats-product-guide/SKILL.md {
+		header Content-Type "application/agent-skills+md"
+		header Cache-Control "no-cache"
+		file_server
+	}
+
+	@discovery path /.well-known/ard.json /llms.txt
+	handle @discovery {
+		header Cache-Control "no-cache"
+		file_server
+	}
+
 	# Retain clean URLs and the SPA fallback. Always check for updated HTML.
 	handle {
 		header Cache-Control "no-cache"

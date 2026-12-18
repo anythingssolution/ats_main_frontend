@@ -6,4 +6,5 @@
 /sitemap.xml  /sitemap.xml  200
 /robots.txt   /robots.txt   200
 /llms.txt     /llms.txt     200
+/.well-known/ard.json  /.well-known/ard.json  200
 /*            /index.html   200

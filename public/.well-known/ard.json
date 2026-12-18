@@ -1,0 +1,16 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:anythingssolution.com:ats-product-guide:skill",
+      "displayName": "ATS product and workflow guide",
+      "type": "application/agent-skills+md",
+      "url": "https://anythingssolution.com/skills/ats-product-guide/SKILL.md",
+      "representativeQueries": [
+        "Which ATS clinic plan covers dispensing and OPD tokens?",
+        "How do I manage farmer credit in Krishi Udhar?",
+        "Where can I find ATS guides and tools?"
+      ]
+    }
+  ]
+}

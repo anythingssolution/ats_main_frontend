@@ -9,6 +9,16 @@ assert.equal(sitemap, fs.readFileSync('public/sitemap.xml', 'utf8'));
 const urls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
 const paths = new Set(urls.map(url => new URL(url).pathname));
 assert.equal(paths.size, urls.length);
+const llms = fs.readFileSync('dist/llms.txt', 'utf8');
+const links = Array.from(llms.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)]+)\)/gm), m => m[1]);
+for (const slug of productPaths) assert.ok(links.includes(origin + '/' + slug), slug);
+for (const link of links) if (new URL(link).origin === origin) assert.ok(urls.includes(link), link);
+const manifest = JSON.parse(fs.readFileSync('dist/.well-known/ard.json', 'utf8'));
+assert.ok(manifest.entries.length);
+for (const entry of manifest.entries) {
+  assert.equal(new URL(entry.url).origin, origin);
+  assert.match(fs.readFileSync('dist' + new URL(entry.url).pathname, 'utf8'), /^---\nname: /);
+}
 const pages = new Map();
 const titles = new Set();
 for (const path of paths) {
