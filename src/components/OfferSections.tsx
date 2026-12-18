@@ -149,7 +149,7 @@ export const OfferSections: React.FC = () => {
             <p className="mb-4 font-mono-custom text-[10px] uppercase tracking-[0.4em] text-white/70">
               IV — Method
             </p>
-            <p className="font-syne text-[clamp(4.5rem,12vw,9rem)] font-semibold leading-none tracking-tight text-white/20">
+            <p className="font-syne text-[clamp(4.5rem,12vw,9rem)] font-semibold leading-none tracking-tight text-white/50">
               {STEPS[activeStep].n}
             </p>
             <h2 className="mt-4 font-syne text-[clamp(2.2rem,5vw,4rem)] font-semibold leading-[0.95] tracking-tight">

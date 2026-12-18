@@ -8,10 +8,11 @@ import { TiltPortfolioSection } from './TiltPortfolioSection';
 import { CaseStudiesSection, OfferSections } from './OfferSections';
 import { ClientSatisfactionSection } from './ClientSatisfactionSection';
 import { ServiceFlow } from './ServiceFlow';
-import { ContactModal } from './ContactModal';
 import { navigate } from '../lib/navigate';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const ContactModal = React.lazy(() => import('./ContactModal').then(m => ({ default: m.ContactModal })));
 
 
 
@@ -34,12 +35,7 @@ function scrollHome(id: string, smooth = false) {
   else document.getElementById(target)?.scrollIntoView({ behavior, block: 'start' });
 }
 
-interface HeroSectionProps {
-  onReplayLoader: () => void;
-  isLoading: boolean;
-}
-
-export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoading }) => {
+export const HeroSection: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -51,6 +47,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
   const [navOnDark, setNavOnDark] = useState(false);
   const [initialEmail, setInitialEmail] = useState('');
   const [contactOpen, setContactOpen] = useState(false);
+  const [contactLoaded, setContactLoaded] = useState(false);
+  useEffect(() => {
+    if (contactOpen) setContactLoaded(true);
+  }, [contactOpen]);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -83,7 +83,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
   };
 
   useEffect(() => {
-    if (isLoading) return;
 
     const performScroll = (smooth = false) => scrollHome(window.location.hash.slice(1), smooth);
     performScroll(false);
@@ -103,11 +102,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
       window.removeEventListener('popstate', onPop);
       window.removeEventListener('hashchange', onHashChange);
     };
-  }, [isLoading]);
+  }, []);
 
   // Fixed nav — flip link/CTA colors from the section under the bar
   useEffect(() => {
-    if (isLoading) return;
 
     const triggers: ScrollTrigger[] = [];
 
@@ -195,50 +193,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
     }
 
     return () => triggers.forEach((t) => t.kill());
-  }, [isLoading]);
+  }, []);
 
-  // Intro — letters slide in once and stay. Do not revert them when the
-  // preloader finishes or they snap/shrink as GSAP restores opacity-0.
+  // The heading and wordmark are already visible in the first HTML paint.
   useLayoutEffect(() => {
+    if (window.location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
-      if (window.location.hash) {
-        gsap.set('.hero-letter', { opacity: 1, x: 0 });
-      } else {
-        gsap.fromTo('.hero-letter', { x: '-100vw', opacity: 0 }, {
-          x: 0, opacity: 1, duration: 1.4, ease: 'power4.out', stagger: 0.12,
-        });
-      }
-      gsap.set('.secondary-ui', { opacity: 0, y: 20 });
+      gsap.from('.hero-letter', { x: -12, duration: 0.55, ease: 'power3.out', stagger: 0.06 });
+      gsap.from('.secondary-ui', { y: 6, duration: 0.45, ease: 'power2.out' });
     }, containerRef);
-
     return () => ctx.revert();
   }, []);
 
-  useLayoutEffect(() => {
-    if (isLoading) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.secondary-ui',
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1.3,
-          ease: 'power2.out',
-          stagger: 0.08,
-          delay: 0.1,
-        }
-      );
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, [isLoading]);
-
   // ScrollTrigger — shrink letters wrapper from hero center → nav center
   useLayoutEffect(() => {
-    if (isLoading) return;
-
     let cancelled = false;
     let ctx: gsap.Context | null = null;
 
@@ -259,7 +227,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
 
         const letters = Array.from(lettersRow.querySelectorAll<HTMLElement>('.hero-letter'));
 
-        // Keep the loader layout on the CSS classes. justify-content / width / gap
+        // Keep the wordmark layout on the CSS classes. justify-content / width / gap
         // are not numeric, so the scroll tween snaps them as soon as it is created
         // and Any + Solution slide toward Things while the page is still at the top.
         lettersRow.style.removeProperty('width');
@@ -424,11 +392,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
       window.clearTimeout(timer);
       ctx?.revert();
     };
-  }, [isLoading]);
+  }, []);
 
   useLayoutEffect(() => {
-    if (isLoading) return;
-
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
         gsap.from(el, {
@@ -483,7 +449,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
       cancelAnimationFrame(raf);
       ctx.revert();
     };
-  }, [isLoading]);
+  }, []);
 
   return (
     <div ref={containerRef} className="relative w-full bg-white text-[#111111] select-none font-sans">
@@ -504,12 +470,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
               aria-label="Any Things Solution home"
             >
               <img
-                src={navOnDark ? '/nav-logo-light.png' : '/nav-logo.png'}
-                alt="ATS Any Things Solution"
+                src={navOnDark ? '/nav-logo-light.webp' : '/nav-logo.webp'}
+                width={192} height={140} alt="ATS Any Things Solution"
                 className="h-9 w-auto md:h-11"
               />
             </button>
-            <nav className="hidden min-w-0 items-center gap-2.5 lg:flex xl:gap-5 min-[1440px]:gap-7">
+            <nav aria-label="Main navigation" className="hidden min-w-0 items-center gap-2.5 lg:flex xl:gap-5 min-[1440px]:gap-7">
               {sections.map((item) => (
                 <button
                   key={item.label}
@@ -568,11 +534,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
           <button onClick={() => { menuButton.current?.focus(); setMenuOpen(false); setContactOpen(true); }}>Contact us ↗</button>
         </nav>
       </header>
+      <main>
 
       {/* ============================================================ */}
       {/* FIXED LETTERS LAYER — sits on top of everything, GSAP moves it */}
       {/* ============================================================ */}
       <div
+        aria-hidden="true"
         ref={lettersWrapperRef}
         className={`fixed inset-0 z-[60] flex items-center justify-center pointer-events-none will-change-transform transition-colors duration-300 ${
           navOnDark ? 'text-white' : 'text-black hero-halo'
@@ -580,7 +548,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
       >
         <div className="ats-wordmark flex w-full items-baseline justify-between gap-[2.5vw] px-4 sm:px-6 md:px-10">
           {/* "Any" */}
-          <span className="hero-letter opacity-0 inline-flex items-baseline leading-none text-current select-none">
+          <span className="hero-letter inline-flex items-baseline leading-none text-current select-none">
             <span className="hero-capital font-syne font-bold text-[clamp(3rem,19vw,22rem)] leading-none">
               A
             </span>
@@ -589,7 +557,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
             </span>
           </span>
           {/* "Things" */}
-          <span className="hero-letter opacity-0 inline-flex items-baseline leading-none text-current select-none">
+          <span className="hero-letter inline-flex items-baseline leading-none text-current select-none">
             <span className="hero-capital font-syne font-bold text-[clamp(3rem,19vw,22rem)] leading-none">
               T
             </span>
@@ -598,7 +566,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
             </span>
           </span>
           {/* "Solution" */}
-          <span className="hero-letter opacity-0 inline-flex items-baseline leading-none text-current select-none">
+          <span className="hero-letter inline-flex items-baseline leading-none text-current select-none">
             <span className="hero-capital font-syne font-bold text-[clamp(3rem,19vw,22rem)] leading-none">
               S
             </span>
@@ -652,7 +620,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
         </div>
       </section>
 
-      <GridTransitionSection isLoading={isLoading} />
+      <GridTransitionSection />
 
       {/* ============================================================ */}
       {/* SERVICES SECTION */}
@@ -691,6 +659,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                 title: 'Software & Digital Products',
                 desc: 'Custom software and digital products built to solve the business problem — not to add another tool to the stack.',
                 tag: 'PRODUCT',
+                link: 'Custom software',
                 slug: 'software-development-raipur',
               },
               {
@@ -698,6 +667,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                 title: 'Mobile App Development',
                 desc: 'Native and cross-platform iOS & Android product apps with sharp UI, smooth motion, and room to scale.',
                 tag: 'MOBILE',
+                link: 'Mobile app development',
                 slug: 'app-development-raipur',
               },
               {
@@ -705,6 +675,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                 title: 'AI Solutions',
                 desc: 'AI systems, automation, and creatives that shift work from people to software — directed by humans.',
                 tag: 'AI POWERED',
+                link: 'AI & automation',
                 slug: 'business-automation',
               },
               {
@@ -712,6 +683,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                 title: 'Web Design & Development',
                 desc: 'Modern sites and web apps from landing pages to full-stack products that load fast and convert.',
                 tag: 'WEB',
+                link: 'Web development',
                 slug: 'website-development-raipur',
               },
               {
@@ -719,6 +691,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                 title: 'Branding & UI/UX',
                 desc: 'Identity systems and product UX so the technology feels inevitable to use.',
                 tag: 'DESIGN',
+                link: 'Branding & UI/UX',
                 slug: 'ui-ux-design',
               },
               {
@@ -726,6 +699,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                 title: 'Growth Systems',
                 desc: 'SEO, analytics, and campaigns run on the same tech that built the product — so growth is a system, not a vendor.',
                 tag: 'GROWTH',
+                link: 'SEO services',
                 slug: 'seo-raipur',
               },
             ].map((service, i) => {
@@ -753,7 +727,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
                   </p>
                   <ServiceFlow slug={service.slug} />
                   <div className="flex items-center gap-2 pt-6 font-mono-custom text-xs uppercase tracking-[0.14em] text-[#89d8dc] group-hover:text-white">
-                    <a href={`/${service.slug}`} aria-label={`Learn more about ${service.title}`} className="after:absolute after:inset-0">Learn more</a>
+                    <a href={`/${service.slug}`} className="after:absolute after:inset-0">{service.link}</a>
                     <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                   </div>
                 </article>
@@ -893,6 +867,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
       <ClientSatisfactionSection />
 
       <CaseStudiesSection />
+      </main>
 
       <footer className="site-footer-grid relative z-10 overflow-x-hidden bg-black text-white">
         <div className="gts-film-grain pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -906,13 +881,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
               aria-label="Any Things Solution home"
             >
               <img
-                src="/nav-logo-light.png"
-                alt="ATS Any Things Solution"
+                src="/nav-logo-light.webp" loading="lazy"
+                width={192} height={140} alt="ATS Any Things Solution"
                 className="h-20 w-auto md:h-24"
               />
             </button>
 
-            <nav className="flex flex-nowrap items-center gap-x-4 overflow-x-auto font-mono-custom text-[10px] uppercase tracking-[0.2em] text-white/70 sm:gap-x-5 sm:text-[11px] sm:tracking-[0.24em] lg:col-span-6 lg:justify-center">
+            <nav aria-label="Footer navigation" className="flex flex-nowrap items-center gap-x-4 overflow-x-auto font-mono-custom text-[10px] uppercase tracking-[0.2em] text-white/70 sm:gap-x-5 sm:text-[11px] sm:tracking-[0.24em] lg:col-span-6 lg:justify-center">
               {[
                 { label: 'Home', id: null },
                 { label: 'Services', id: 'services' },
@@ -1056,7 +1031,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onReplayLoader, isLoad
         </div>
       </footer>
 
-      <ContactModal initialEmail={initialEmail} isOpen={contactOpen} onClose={() => { setContactOpen(false); setInitialEmail(''); }} />
+      {(contactOpen || contactLoaded) && (
+        <React.Suspense fallback={<span role="status" className="fixed right-4 top-20 z-[100] bg-white p-3">Opening contact form…</span>}>
+          <ContactModal initialEmail={initialEmail} isOpen={contactOpen} onClose={() => { setContactOpen(false); setInitialEmail(''); }} />
+        </React.Suspense>
+      )}
 
     </div>
   );

@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "./catalog.css";
+@import "./fonts.css";
 
 @theme {
   --color-brand: #4eb1ba;
@@ -132,7 +132,7 @@ h1.hero-halo::before {
   position: absolute;
   z-index: -1;
   inset: -18px 0;
-  background: linear-gradient(transparent, rgb(255 255 255 / 66%) 22% 78%, transparent);
+  background: linear-gradient(transparent, rgb(255 255 255 / 84%) 20% 80%, transparent);
   mask-image: linear-gradient(to right, transparent, black 7% 93%, transparent);
 }
 
@@ -218,7 +218,7 @@ h1.hero-halo::before {
 .service-flow .flow-arrow { position:absolute; left:0; top:4px; transform:translateX(-50%); color:#9caeb0; }
 [data-service-card] .service-flow { margin-top:auto; }
 [data-service-card] h3 { line-height:1.22; }
-[data-service-card] p { color:#c4cccc; font-size:.97rem; }
+#services [data-service-card] p { color:#c4cccc; font-size:.97rem; }
 [data-service-card] a:focus-visible::after { outline:3px solid #84d2da; outline-offset:2px; }
 #services [data-service-card] > div:first-of-type span { color:#adc2c3; font-size:11px; letter-spacing:.15em; }
 @media(max-width:420px) {
@@ -228,7 +228,7 @@ h1.hero-halo::before {
 
 /* Keep narrow-screen text within its panel, including unbroken addresses. */
 :where(main, section, [role="dialog"]) :is(h1,h2,h3,p,dd,li,a,button) { overflow-wrap:anywhere; }
-.ats-subnav + main :is(h2,h3,section), .hero-nav ~ section :focus-visible { scroll-margin-top:88px; }
+.ats-subnav + main :is(h2,h3,section), .hero-nav + main :focus-visible { scroll-margin-top:88px; }
 .ats-subnav + main h1 { line-height:1.05; }
 .project-detail h1 span { color:#cbd0d0; line-height:1.4; letter-spacing:normal; }
 [role="dialog"] a { min-width:0; }
@@ -251,4 +251,31 @@ h1.hero-halo::before {
   .hero-nav { padding-inline:10px; }
   .hero-nav .secondary-ui:last-child { gap:2px; }
   .hero-contact { right:38px; }
+}
+
+/* The cards keep their staggered positions even when movement is disabled. */
+.hero-flight {
+  perspective: 1400px;
+  perspective-origin: 50% 48%;
+  transition: transform 280ms ease-out;
+}
+.hero-flight img {
+  animation: hero-flight linear infinite;
+}
+@keyframes hero-flight {
+  from {
+    transform: translate(-50%, -50%) translate3d(var(--from-x), var(--from-y), -520px) rotate(var(--tilt)) scale(.28);
+    opacity: 0;
+  }
+  18% { opacity: .55; }
+  78% { opacity: .92; }
+  to {
+    transform: translate(-50%, -50%) translate3d(var(--to-x), var(--to-y), 360px) rotate(var(--tilt)) scale(1.12);
+    opacity: 0;
+  }
+}
+.hero-flight.is-paused img { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-flight { transition: none; transform: none !important; }
+  .hero-flight img, .about-marquee-left, .about-marquee-right { animation-play-state: paused; }
 }

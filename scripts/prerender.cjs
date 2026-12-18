@@ -4,7 +4,6 @@ const { dirname } = require('node:path');
 const { createElement } = require('react');
 const { renderToString } = require('react-dom/server');
 const { HeroSection } = require('../src/components/HeroSection.tsx');
-const { Preloader } = require('../src/components/Preloader.tsx');
 const { ServicePage, serviceSeo } = require('../src/components/ServicePage.tsx');
 const { ProjectDetailPage, projectSeo } = require('../src/components/ProjectDetailPage.tsx');
 const { PrivacyPolicyPage, privacySeo } = require('../src/components/PrivacyPolicyPage.tsx');
@@ -19,6 +18,7 @@ const { catalogPaths, productPaths } = require('../src/data/catalogRoutes.ts');
 
 const { ResourcePage, paths, resourceSeo } = require('../src/resources/ResourcePage.tsx');
 const template = readFileSync('dist/index.html', 'utf8');
+const assets = require('node:fs').readdirSync('dist/assets');
 const urls = new Set();
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
@@ -48,14 +48,15 @@ function emit(seo, component, props = {}) {
     html = html.replace('</head>', () =>
       `<script type="application/ld+json" id="ats-page-jsonld">${data}</script></head>`);
   }
-  let content = renderToString(createElement(component, props));
-  if (route === '/') {
-    // Match the initial loading screen until React takes over. Keep hash links unobstructed.
-    const loader = renderToString(createElement(Preloader, { isLoading: true, onComplete() {} }));
-    content = '<div class="bg-white text-[#111111]">' + content +
-      '<div id="initial-loader" hidden>' + loader + '</div></div>';
-    html = html.replace('window.scrollTo(0,0);',
-      "if(!location.hash)document.getElementById('initial-loader').hidden=false;window.scrollTo(0,0);");
+  const content = renderToString(createElement(component, props));
+  // Link route CSS in the original HTML, before the dynamic imports run.
+  const styles = [];
+  if (component === CatalogPage || component === ServicePage || component === ResourcePage) styles.push('catalog');
+  if (component === ResourcePage) styles.push('resources');
+  for (const name of styles) {
+    const css = assets.find(asset => asset.startsWith(name + '-') && asset.endsWith('.css'));
+    if (!css) throw new Error('Missing stylesheet ' + name);
+    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/' + css + '"></head>');
   }
   html = html.replace('<div id="root"></div>', () => '<div id="root">' + content + '</div>');
   if (urls.has(seo.url) || !html.includes('rel="canonical" href="' + seo.url + '"') ||
@@ -74,7 +75,7 @@ function emit(seo, component, props = {}) {
   writeFileSync(file, html);
 }
 
-emit(homeSeo, HeroSection, { isLoading: true, onReplayLoader() {} });
+emit(homeSeo, HeroSection);
 for (const slug of Object.keys(services)) if (!industryFor(slug)) emit(serviceSeo(slug), ServicePage, { slug });
 for (const project of PROJECTS) emit(projectSeo(project), ProjectDetailPage, { slug: project.slug });
 emit(privacySeo(), PrivacyPolicyPage);

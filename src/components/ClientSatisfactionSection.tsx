@@ -175,7 +175,7 @@ export const ClientSatisfactionSection: React.FC = () => {
                     onMouseEnter={() => setActivePerson(person.id)}
                     onMouseLeave={() => setActivePerson(null)}
                     onClick={() => setActivePerson(activePerson === person.id ? null : person.id)}
-                    aria-label={`Show info for ${person.name}`}
+                    aria-hidden="true"
                   />
                 ))}
 
@@ -209,14 +209,18 @@ export const ClientSatisfactionSection: React.FC = () => {
                       {/* Interactive Subtle Monochrome Pin (Positioned on torso/chest) */}
                       <button
                         type="button"
-                        className="relative flex -translate-x-1/2 -translate-y-1/2 items-center justify-center cursor-pointer group"
+                        className="relative flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center cursor-pointer group focus-visible:outline-white"
                         onMouseEnter={() => setActivePerson(person.id)}
                         onMouseLeave={() => setActivePerson(null)}
                         onClick={(e) => {
                           e.stopPropagation();
                           setActivePerson(activePerson === person.id ? null : person.id);
                         }}
-                        aria-label={`Identify ${person.name}`}
+                        aria-label={`Show info for ${person.name}`}
+                        aria-expanded={isHovered}
+                        aria-controls={`person-${person.id}`}
+                        onKeyDown={(event) => { if (event.key === 'Escape') setActivePerson(null); }}
+                        onBlur={() => setActivePerson(null)}
                       >
                         {/* Soft Translucent Pulse Ring */}
                         <span
@@ -238,6 +242,8 @@ export const ClientSatisfactionSection: React.FC = () => {
 
                       {/* Tooltip Card: Positioned above the pin with high z-index and adaptive edge alignment */}
                       <div
+                        id={`person-${person.id}`}
+                        aria-hidden={!isHovered}
                         className={`pointer-events-none absolute bottom-full z-[70] mb-3 transition-all duration-250 ease-out ${tooltipPosClass} ${
                           isHovered
                             ? 'opacity-100 scale-100 translate-y-0'
@@ -348,7 +354,7 @@ export const ClientSatisfactionSection: React.FC = () => {
                 <article
                   key={item.title}
                   data-service-card
-                  className="group relative overflow-hidden rounded-2xl border border-[#111111]/12 bg-[#F9F9F9] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#111111]/25 hover:bg-white md:p-8"
+                  className="group relative overflow-hidden rounded-2xl border border-[#111111]/12 bg-[#F9F9F9] p-7 transition-colors duration-300 hover:-translate-y-1 hover:border-[#111111]/25 hover:bg-white md:p-8"
                 >
                   <div className="mb-10 flex items-start justify-between">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#111111]/15 bg-white text-[#111111] transition-colors duration-300 group-hover:border-[#111111] group-hover:bg-[#111111] group-hover:text-white">
@@ -359,7 +365,7 @@ export const ClientSatisfactionSection: React.FC = () => {
                     </span>
                   </div>
                   <h4 className="font-syne text-2xl font-semibold tracking-tight text-[#111111]">{item.title}</h4>
-                  <p className="mt-4 text-sm leading-relaxed text-[#111111]/70">{item.line}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-[#333333]">{item.line}</p>
                 </article>
               );
             })}

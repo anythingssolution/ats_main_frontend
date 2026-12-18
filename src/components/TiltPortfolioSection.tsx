@@ -351,15 +351,21 @@ export const TiltPortfolioSection: React.FC = () => {
                 : 'bg-black text-white shadow-black/50';
 
             return (
-              <article
+              <a
                 key={project.slug}
                 data-mobile-card
-                role="link"
-                tabIndex={0}
-                onClick={() => handleMobileCardClick(project.slug)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
+                href={`/work/${project.slug}`}
+                aria-label={`View ${project.title} project`}
+                draggable={false}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  if (event.detail === 0) openProject(project.slug);
+                  else handleMobileCardClick(project.slug);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === ' ') {
+                    event.preventDefault();
                     openProject(project.slug);
                   }
                 }}
@@ -379,7 +385,7 @@ export const TiltPortfolioSection: React.FC = () => {
                   alt={project.title}
                   className="pointer-events-none h-full w-full object-cover"
                   draggable={false}
-                  loading={i === 0 ? 'eager' : 'lazy'}
+                  loading="lazy" decoding="async"
                 />
 
                 {!poster && (
@@ -403,7 +409,7 @@ export const TiltPortfolioSection: React.FC = () => {
                     <ArrowUpRight className="h-4 w-4" />
                   </div>
                 </div>
-              </article>
+              </a>
             );
           })}
         </div>
@@ -425,7 +431,7 @@ export const TiltPortfolioSection: React.FC = () => {
           {/* Controls Bar: Dots + (SWIPE / TAP) + Chevrons */}
           <div className="mt-4 flex items-center justify-between">
             {/* Interactive Dot Indicators */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center">
               {PROJECTS.map((project, i) => (
                 <button
                   key={project.slug}
@@ -433,18 +439,20 @@ export const TiltPortfolioSection: React.FC = () => {
                   onClick={() => scrollToMobileCard(i)}
                   title={`Go to ${project.title}`}
                   aria-label={`Go to ${project.title}`}
-                  className={`h-2 transition-all duration-300 rounded-full cursor-pointer ${
+                  className="grid size-8 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <span aria-hidden="true" className={`h-2 transition-all duration-300 rounded-full cursor-pointer ${
                     i === mobileActive
                       ? 'w-7 bg-white'
                       : 'w-2 bg-white/25 hover:bg-white/40'
-                  }`}
-                />
+                  }`} />
+                </button>
               ))}
             </div>
 
             {/* Swipe guide & Chevrons */}
             <div className="flex items-center gap-2.5">
-              <span className="font-mono-custom text-[9px] uppercase tracking-[0.25em] text-white/70">
+              <span className="hidden min-[390px]:inline font-mono-custom text-[9px] uppercase tracking-[0.25em] text-white/70">
                 (SWIPE / TAP)
               </span>
               <div className="flex items-center gap-1">
@@ -505,14 +513,20 @@ export const TiltPortfolioSection: React.FC = () => {
               {PROJECTS.map((project, i) => {
                 const poster = Boolean(project.cover);
                 return (
-                  <article
+                  <a
                     key={project.slug}
                     data-tilt-card
-                    role="link"
-                    tabIndex={0}
-                    onClick={() => handleDesktopCardClick(project.slug)}
+                    href={`/work/${project.slug}`}
+                    aria-label={`View ${project.title} project`}
+                    draggable={false}
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                      event.preventDefault();
+                      if (event.detail === 0) openProject(project.slug);
+                      else handleDesktopCardClick(project.slug);
+                    }}
                     onKeyDown={(event) => {
-                      if (event.key === 'Enter' || event.key === ' ') {
+                      if (event.key === ' ') {
                         event.preventDefault();
                         openProject(project.slug);
                       }
@@ -521,7 +535,7 @@ export const TiltPortfolioSection: React.FC = () => {
                       poster ? 'bg-white' : 'bg-neutral-900'
                     }`}
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={project.cover ?? project.images[0]}
                       alt={project.title}
                       className="pointer-events-none absolute inset-0 h-full w-full object-cover"
@@ -572,7 +586,7 @@ export const TiltPortfolioSection: React.FC = () => {
                         <ArrowUpRight className="h-5 w-5" />
                       </div>
                     )}
-                  </article>
+                  </a>
                 );
               })}
             </div>
@@ -587,12 +601,14 @@ export const TiltPortfolioSection: React.FC = () => {
               onClick={() => scrollToDesktopCard(i)}
               title={`Go to ${project.title}`}
               aria-label={`Go to ${project.title}`}
-              className={`h-3.5 border border-white/70 transition-all duration-300 cursor-pointer ${
+              className="grid size-8 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-white"
+            >
+              <span aria-hidden="true" className={`h-3.5 border border-white/70 transition-all duration-300 cursor-pointer ${
                 i === active
                   ? 'w-6 bg-white/35 border-white'
                   : 'w-2.5 bg-transparent hover:bg-white/15'
-              }`}
-            />
+              }`} />
+            </button>
           ))}
         </div>
 

@@ -1,0 +1,41 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+}
+
+:{$PORT:80} {
+	root * "{$ATS_DIST:/app/dist}"
+	log {
+		format json
+	}
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		-Server
+	}
+	handle /health {
+		respond 200
+	}
+
+	# Vite generates new filenames when the content changes.
+	handle /assets/* {
+		@built file
+		header @built Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	@static path *.woff2 *.avif *.webp *.png *.jpg *.jpeg *.svg *.ico
+	handle @static {
+		@present file
+		header @present Cache-Control "public, max-age=2592000, must-revalidate"
+		file_server
+	}
+
+	# Retain clean URLs and the SPA fallback. Always check for updated HTML.
+	handle {
+		header Cache-Control "no-cache"
+		try_files {path} {path}.html {path}/index.html /index.html
+		file_server
+	}
+}
