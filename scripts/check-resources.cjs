@@ -82,3 +82,41 @@ for (const guide of guides.filter((g) => g.topic === 'clinic')) {
   assert.doesNotMatch(page, /15-minute|Shift prefix|P102|Dr[.] Trivedi/i);
 }
 console.log('Clinic check passed: 10 visual demos, visit eligibility, session planning and CSV.');
+
+// Verify the actual crawler-visible output, including links between clinic guides.
+const { clinicTopics } = require('../src/resources/clinicTopics.ts');
+const clinicGuides = guides.filter(g => g.topic === 'clinic').map(g => g.slug);
+assert.deepEqual(Object.keys(clinicTopics).sort(), clinicGuides.sort());
+const counts = { product: 0, guide: 0 };
+const seenQuestions = new Set();
+const ids = new Set();
+const escapeText = s => s.replaceAll('&', '&amp;').replaceAll("'", '&#x27;').replaceAll('"', '&quot;');
+for (const slug of clinicGuides) {
+  const page = fs.readFileSync('dist/guides/' + slug + '.html', 'utf8');
+  const schema = JSON.parse(page.match(/id="ats-page-jsonld">([\s\S]*?)<\/script>/)[1]);
+  const topicsForGuide = clinicTopics[slug];
+  assert.deepEqual(schema.mainEntity.hasPart.map(p => p.url),
+    topicsForGuide.map(t => schema.url + '#cq-' + t.id));
+  assert.ok(page.includes(slug === 'clinic-patient-portal' ? '/login?portal=patient' : '/demo'));
+  for (const { id, steps, questions } of topicsForGuide) {
+    assert.ok(!ids.has(id) && page.includes('id="cq-' + id + '"'));
+    ids.add(id);
+    assert.equal(steps.length, 3);
+    assert.ok(questions.length);
+    for (const [kind, hi, en, answer] of questions) {
+      assert.ok(!seenQuestions.has(hi));
+      seenQuestions.add(hi);
+      counts[kind]++;
+      for (const s of [hi, en, answer]) assert.ok(page.includes(escapeText(s)), s);
+    }
+  }
+  const links = [...page.matchAll(/href="\/guides\/([\w-]+)#(cq-[\w-]+)"/g)];
+  assert.ok(links.length);
+  for (const [, target, id] of links) {
+    const other = fs.readFileSync('dist/guides/' + target + '.html', 'utf8');
+    assert.ok(other.includes('id="' + id + '"'), target + '#' + id);
+  }
+}
+assert.equal(ids.size, 20);
+assert.deepEqual(counts, { product: 61, guide: 35 });
+console.log('Verified 20 clinic examples, 96 bilingual questions, article sections and guide links.');

@@ -720,3 +720,80 @@
 .res-decision > div { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 1rem; margin-top: 1rem; }
 .res .res-decision p { padding: 1.25rem; margin:0; background: var(--paper); color: var(--ink); }
 .res-decision b { display:grid; place-items:center; width:2rem; height:2rem; border-radius:50%; background:var(--ink); color:white; margin-bottom:.8rem; }
+
+/* Clinic guides only. The sample panels never submit patient information. */
+.res .cq {
+  margin-block: 2.5rem;
+  scroll-margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+.cq nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.cq nav a {
+  padding: 10px 14px;
+  border-radius: 24px;
+  border: 1px solid var(--rule);
+  font-size: .94rem;
+}
+.cq > section { margin-block: 24px 12px; scroll-margin-top: 24px; }
+.cq-example {
+  padding: clamp(12px, 3vw, 22px);
+  background: var(--paper);
+  border-radius: 18px;
+  margin: 14px 0 6px;
+}
+.cq-example [role="group"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-block: 12px;
+}
+.cq-example button {
+  text-align: left;
+  color: var(--ink);
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+.cq-example button span { display: block; font-size: .8rem; margin-bottom: 6px; }
+.cq-example button strong { display: block; font-size: 1.15rem; }
+.cq-example button[aria-pressed="true"] { background: #123f44; color: white; }
+.res .cq-example p { color: var(--ink); min-height: 3em; }
+.cq details { border-bottom: 1px solid var(--rule); }
+.cq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 2px;
+  list-style: none;
+  line-height: 1.45;
+}
+.cq summary::-webkit-details-marker { display: none; }
+.cq summary span span { display: block; color: #50595b; font-size: .94rem; margin-top: 3px; }
+.cq details[open] svg { transform: rotate(180deg); }
+.cq details small { color: #146269; }
+.res .cq details p { margin: 4px 0 20px; color: #262e30; }
+.cq .res-jump svg { display: inline; vertical-align: middle; margin-left: 6px; }
+@media (max-width: 560px) {
+  .cq-example [role="group"] { grid-template-columns: 1fr; gap: 5px; }
+  .cq-example button {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    gap: 8px;
+    align-items: center;
+    padding: 10px;
+    min-height: 46px;
+  }
+  .cq-example button span { margin: 0; }
+  .cq-example button strong { text-align: right; font-size: 1rem; }
+  .res .cq-example p { min-height: 4.5em; }
+}
+@media print { .res:has(.res-print) .cq { display: none; } }
+.cq-links { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: start; }

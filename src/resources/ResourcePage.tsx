@@ -1,3 +1,5 @@
+import { ClinicQuestions } from './ClinicQuestions';
+import { clinicTopics } from './clinicTopics';
 import { ShopTutorial } from '../components/ShopTutorial';
 import { decisions } from './decisions';
 import { ClinicVisual } from './ClinicDemos';
@@ -76,6 +78,7 @@ function identify(path: string) {
 }
 export function resourceSeo(path: string): PageSeo {
   const { guide, tool, topic, title, description, photo } = identify(path);
+  const sections = guide && clinicTopics[guide.slug];
   const url = origin + '/' + path;
   const hub = path.split('/')[0] as keyof typeof hubs;
   const publisher = { '@id': origin + '/#organization' };
@@ -98,6 +101,14 @@ export function resourceSeo(path: string): PageSeo {
         ? {
             '@type': 'Article',
             headline: title,
+            ...(sections && {
+              inLanguage: ['en', 'hi', 'hi-Latn'],
+              hasPart: sections.map(({ id, title }) => ({
+                '@type': 'WebPageElement',
+                name: title,
+                url: url + '#cq-' + id,
+              })),
+            }),
             author: publisher,
             description,
             url,
@@ -359,6 +370,9 @@ export function ResourcePage({ path }: { path: string }) {
           </small>
           <h1>{title}</h1>
           <p>{description}</p>
+          {g && clinicTopics[g.slug] && (
+            <a className="res-jump" href="#questions">Hindi examples &amp; common questions ↓</a>
+          )}
           {g?.tool && !clinic && (
             <a className="res-jump" href="#try">
               {hi ? 'आज़माएं' : 'Try free'} · {tools[g.tool][1]} ↓
@@ -384,6 +398,7 @@ export function ResourcePage({ path }: { path: string }) {
                   ))}
                 <ShopTutorial guide={g.slug} />
                 <Walkthrough guide={g} />
+                {clinic && <ClinicQuestions slug={g.slug} />}
                 <section className="res-decision">
                   <h2>{decisions[g.slug][0]}</h2>
                   <div>{decisions[g.slug].slice(1).map((text, i) => (
