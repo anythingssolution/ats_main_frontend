@@ -88,6 +88,14 @@ function Directory() {
   </section>;
 }
 
+function ClinicPreview({ listing = false }: { listing?: boolean }) {
+  const [, , src, alt] = catalog[clinic].steps[0];
+  return <a className="cat-clinic-preview" href={listing ? '/' + clinic + '#tour' : '#tour'}>
+    <img src={src} alt={alt} width={1280} height={720} />
+    <span>OPD queue · See all four screens <ArrowRight aria-hidden /></span>
+  </a>;
+}
+
 function Products() {
   return <>
     <div className="cat-wrap cat-section cat-directory">
@@ -101,6 +109,7 @@ function Products() {
             <h2><a href={'/' + key}>{page.name}</a></h2>
             <strong>{key === clinic ? 'From ₹' + clinicPlans[0].price.toLocaleString('en-IN') + ' / month' : 'मुफ्त बीटा · Free during beta'}</strong>
             <ProductFlow slug={key} />
+            {key === clinic && <ClinicPreview listing />}
             <div className="cat-actions">
               <a className="cat-btn" href={'/' + key}>{key === clinic ? 'Explore clinic' : 'Krishi Udhar देखें'} <ArrowRight /></a>
               <a href={key === clinic ? clinicSite + '/demo' : shopSite + '/?demo=1#app'}>{key === clinic ? 'Request demo' : 'नमूना दुकान'} ↗</a>
@@ -234,17 +243,20 @@ function DetailPage({ slug }: { slug: DetailPath }) {
           </a>
         </div>
       </div>
-      <CatalogExample slug={slug} />
+      {slug === clinic ? <ClinicPreview /> : <CatalogExample slug={slug} />}
     </header>
     <div lang={hindi ? 'hi' : 'en'}>
       <section className="cat-dark"><div className="cat-wrap cat-split cat-section">
         <h2>{page.question}</h2><p>{page.story}</p>
       </div></section>
-      {slug === clinic && <nav className="cat-wrap cat-actions" aria-label="Try clinic tasks">
-        <a className="cat-btn" href="/tools/opd-token-generator">Try token booking <ArrowRight /></a>
-        <a href="/tools/clinic-appointment-register">Plan a session ↗</a>
-        <a href="/guides/clinic-reception-staff">Try reception check-in ↗</a>
-      </nav>}
+      {slug === clinic && <div className="cat-wrap cat-split cat-section">
+        <CatalogExample slug={slug} />
+        <nav className="cat-actions" aria-label="Try clinic tasks">
+          <a className="cat-btn" href="/tools/opd-token-generator">Try token booking <ArrowRight /></a>
+          <a href="/tools/clinic-appointment-register">Plan a session ↗</a>
+          <a href="/guides/clinic-reception-staff">Try reception check-in ↗</a>
+        </nav>
+      </div>}
       {(slug === clinic || slug === 'cinema-management-software') && <div className="cat-wrap"><BuyingGuide slug={slug} /></div>}
       {hindi && <div className="cat-wrap"><ShopTutorial /></div>}
       <Showcase page={page} hindi={hindi} />
