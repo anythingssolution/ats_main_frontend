@@ -233,9 +233,3 @@ section.ats-compare p { max-width:76ch; line-height:1.65; }
   .res-sequence > svg { justify-self:center; transform:rotate(90deg); }
   .ats-catalog .res-sequence > div { padding:12px; font-size:1rem; }
 }
-
-.cat-clinic-preview { display:block; width:100%; overflow:hidden; border:1px solid var(--rule); border-radius:16px; background:white; }
-.cat-clinic-preview img { display:block; width:100%; height:auto; }
-.cat-clinic-preview span { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 16px; background:var(--paper); font-size:.9rem; font-weight:600; }
-.cat-products .cat-clinic-preview { margin-bottom:1.25rem; }
-.cat-products .cat-clinic-preview span { background:white; border-top:1px solid var(--rule); }

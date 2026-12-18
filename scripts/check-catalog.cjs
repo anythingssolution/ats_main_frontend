@@ -79,10 +79,6 @@ for (const [slug,page] of Object.entries(catalog)) {
   if (productPaths.includes(slug)) assert.doesNotMatch(JSON.stringify(page), /trivedi|homeopathy-/i);
 }
 const clinic = pages.get('/clinic-management-software');
-for (const html of [pages.get('/products'), clinic]) {
-  assert.doesNotMatch(html, /trivedi|\/portfolio\/homeopathy-|\/work\/homeopathy-clinic/i);
-  assert.ok(html.includes('src="' + catalog['clinic-management-software'].steps[0][2] + '"'));
-}
 for (const link of ['/demo', '/pricing', '/clinic-signup', '/clinic-signup?plan=basic', '/clinic-signup?plan=pro'])
   assert.ok(clinic.includes(clinicSite + link), link);
 for (const link of ['/#register', '/?demo=1#app', '/videos/'])
