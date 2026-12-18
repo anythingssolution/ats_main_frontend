@@ -46,6 +46,7 @@
 .cat-frame img { width:100%; height:auto; display:block; }
 .cat-products article,.cat-plans article { display:flex; flex-direction:column; align-items:flex-start; }
 .cat-plans ul { margin-bottom:1.5rem; }
+.cat-plans .cat-annual { padding-block:12px; text-decoration:underline; text-underline-offset:3px; line-height:1.5; }
 .cat-products .cat-actions,.cat-plans .cat-btn { margin-top:auto; }
 .cat-dark { background-color:#0c0e0e; color:white; --rule:#ffffff40; }
 .cat-dark p { color:#c6caca; }

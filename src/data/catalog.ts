@@ -3,8 +3,8 @@ import type { DetailPath } from './catalogRoutes';
 export const clinicSite = 'https://saas-clinic.anythingssolution.com';
 export const shopSite = 'https://krishiudhar.com';
 export const clinicPlans = [
-  { id: 'basic', name: 'Basic', price: 1000, features: ['1 branch · Up to 2 staff', 'Appointments and OPD queue', 'Prescriptions and billing'] },
-  { id: 'pro', name: 'Pro', price: 8000, features: ['Everything in Basic', 'Dispensing desk', 'Advanced reports and WhatsApp notifications'] },
+  { id: 'basic', name: 'Basic', price: 1599, annualPrice: 19188, features: ['1 branch · Up to 2 staff', 'Appointments and OPD queue', 'Prescriptions and billing'] },
+  { id: 'pro', name: 'Pro', price: 2199, annualPrice: 26388, features: ['Everything in Basic', 'Dispensing desk', 'Advanced reports and WhatsApp notifications'] },
 ];
 type Step = [heading: string, copy: string, photo: string, alt: string];
 type Pair = [string, string];

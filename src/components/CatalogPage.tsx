@@ -32,9 +32,10 @@ export function catalogSeo(slug: CatalogPath): PageSeo {
   } : page.brief ? { '@type': 'Service', name: page.name, provider, areaServed: 'India' } : {
     '@type': 'SoftwareApplication', name: page.name, publisher: provider,
     applicationCategory: 'BusinessApplication', operatingSystem: 'Web',
-    ...(slug === clinic ? { offers: clinicPlans.map(plan => ({
-      '@type': 'Offer', name: plan.name + ' monthly', priceCurrency: 'INR', price: plan.price, url: clinicSite + '/pricing',
-    })) } : { inLanguage: 'hi' }),
+    ...(slug === clinic ? { offers: clinicPlans.flatMap(plan => [
+      { '@type': 'Offer', name: plan.name + ' monthly', priceCurrency: 'INR', price: plan.price, url: clinicSite + '/pricing' },
+      { '@type': 'Offer', name: plan.name + ' annual', priceCurrency: 'INR', price: plan.annualPrice, url: clinicSite + '/pricing' },
+    ]) } : { inLanguage: 'hi' }),
   };
   const preview = page?.steps[0];
   return {
@@ -180,7 +181,7 @@ function Showcase({ page, hindi }: { page: Detail; hindi: boolean }) {
 function Pricing({ isShop }: { isShop: boolean }) {
   const [months, setMonths] = useState(12);
   return <section className="cat-price" id="pricing"><div className="cat-wrap cat-section">
-    <small>{isShop ? 'Krishi Udhar / Pricing' : 'Monthly plans'}</small>
+    <small>{isShop ? 'Krishi Udhar / Pricing' : 'Monthly and annual plans'}</small>
     {isShop ? <>
       <h2>अभी बीटा मुफ्त है।</h2>
       <p>बीटा के बाद की कीमत अभी तय नहीं है। पहले नमूना दुकान में बिल बनाकर देखें या हिन्दी वीडियो से सीखें।</p>
@@ -197,7 +198,11 @@ function Pricing({ isShop }: { isShop: boolean }) {
       <div className="cat-plans">{clinicPlans.map(plan => <article key={plan.id}>
         <h3>{plan.name}</h3><strong>₹{plan.price.toLocaleString('en-IN')}</strong> / month
         <div aria-live="polite" className="ats-subtotal">{months} × ₹{plan.price.toLocaleString('en-IN')} = ₹{(plan.price * months).toLocaleString('en-IN')}</div>
-        <ul>{plan.features.map(item => <li key={item}>{item}</li>)}</ul><a className="cat-btn" href={clinicSite + '/clinic-signup?plan=' + plan.id + '&cycle=MONTHLY'}>Start {plan.name} <ArrowUpRight /></a>
+        <ul>{plan.features.map(item => <li key={item}>{item}</li>)}</ul>
+        <a className="cat-btn" href={clinicSite + '/clinic-signup?plan=' + plan.id + '&cycle=MONTHLY'}>Start {plan.name} monthly <ArrowUpRight /></a>
+        <a className="cat-annual" href={clinicSite + '/clinic-signup?plan=' + plan.id + '&cycle=ANNUAL'}>
+          {plan.name} annual · ₹{plan.annualPrice.toLocaleString('en-IN')} / year ↗
+        </a>
       </article>)}</div>
       <p>Estimates use today’s monthly rates. The period changes the comparison only. Confirm applicable taxes, data import, training and messaging charges with ATS before subscribing.</p>
       <a href={clinicSite + '/pricing'}>Compare all plan details ↗</a>
