@@ -1,6 +1,6 @@
 import type { DetailPath } from './catalogRoutes';
 
-export const clinicSite = 'https://saas-clinic.anythingssolution.com';
+export const clinicSite = 'https://clinic-records.anythingssolution.com';
 export const shopSite = 'https://krishiudhar.com';
 export const clinicPlans = [
   { id: 'basic', name: 'Basic', price: 1599, annualPrice: 19188, features: ['1 branch · Up to 2 staff', 'Appointments and OPD queue', 'Prescriptions and billing'] },

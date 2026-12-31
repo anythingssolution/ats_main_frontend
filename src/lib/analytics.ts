@@ -32,7 +32,7 @@ function trackAction(event: MouseEvent) {
   if (link.protocol === 'tel:') action = 'phone_click';
   else if (link.protocol === 'mailto:') action = 'email_click';
   else if (link.hostname === 'wa.me') action = 'whatsapp_click';
-  else if (link.hostname === 'saas-clinic.anythingssolution.com') {
+  else if (link.hostname === 'clinic-records.anythingssolution.com') {
     if (link.pathname === '/demo') action = 'clinic_demo_click';
     if (link.pathname === '/clinic-signup') action = 'clinic_signup_click';
   } else if (link.hostname === 'krishiudhar.com') {

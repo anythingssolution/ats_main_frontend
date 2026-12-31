@@ -32,8 +32,8 @@ const links = [
   ['https://wa.me/123?text=private','whatsapp_click'],
   ['mailto:private@example.org','email_click'],
   ['tel:123','phone_click'],
-  ['https://saas-clinic.anythingssolution.com/demo','clinic_demo_click'],
-  ['https://saas-clinic.anythingssolution.com/clinic-signup?plan=basic','clinic_signup_click'],
+  ['https://clinic-records.anythingssolution.com/demo','clinic_demo_click'],
+  ['https://clinic-records.anythingssolution.com/clinic-signup?plan=basic','clinic_signup_click'],
   ['https://krishiudhar.com/#register','shop_signup_click'],
   ['https://krishiudhar.com/?demo=1#app','shop_demo_click'],
 ];
